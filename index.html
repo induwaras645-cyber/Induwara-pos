@@ -1,0 +1,3189 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Induwara POS">
+<meta name="theme-color" content="#0b1220">
+<title>Induwara Stores — Grocery POS</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --bg-elev: #111a2e;
+  --card: #16223a;
+  --card-2: #1c2b47;
+  --border: #263859;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --primary-soft: rgba(16, 185, 129, 0.16);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.16);
+  --input-bg: #0f172a;
+  --shadow: 0 8px 24px rgba(0,0,0,0.35);
+  --nav-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-elev: #ffffff;
+  --card: #ffffff;
+  --card-2: #f8fafc;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #059669;
+  --primary-dark: #047857;
+  --primary-soft: rgba(5, 150, 105, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --info: #0284c7;
+  --info-soft: rgba(2, 132, 199, 0.12);
+  --input-bg: #f8fafc;
+  --shadow: 0 4px 16px rgba(15,23,42,0.08);
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+input, select, textarea, button {
+  font-family: inherit;
+  color: var(--text);
+}
+/* Prevent iOS Safari auto-zoom on focus: all inputs >= 16px */
+input[type="text"], input[type="number"], input[type="tel"], input[type="search"], select, textarea {
+  font-size: 16px !important;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform .08s, opacity .15s, background .15s;
+}
+button:active { transform: scale(0.97); }
+.hidden { display: none !important; }
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  padding: calc(10px + var(--safe-t)) 12px 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-text { min-width: 0; }
+.brand-title {
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.btn-bill-top {
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.btn-lang {
+  height: 36px;
+  padding: 0 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 12px calc(var(--nav-h) + var(--safe-b) + 86px) 12px;
+}
+.tab-section { display: none; }
+.tab-section.active { display: block; }
+
+/* Cards & Buttons */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.btn-danger {
+  background: var(--danger-soft);
+  border: 1px solid rgba(239,68,68,0.35);
+  color: var(--danger);
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.btn-danger-solid {
+  background: var(--danger);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.btn-warn {
+  background: var(--warn-soft);
+  border: 1px solid rgba(245,158,11,0.35);
+  color: var(--warn);
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
+
+/* Quick Add Box */
+.quick-box {
+  background: var(--card);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  user-select: none;
+}
+.quick-body { margin-top: 9px; display: flex; flex-direction: column; gap: 8px; }
+.quick-row-2 {
+  display: grid;
+  grid-template-columns: 62px 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+.quick-row-2 input { padding: 9px 8px; }
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.check-line input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  margin: 0;
+}
+
+/* Search + Scan bar */
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.search-wrap .s-ico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 15px;
+  opacity: 0.7;
+}
+.search-wrap input { padding-left: 36px; }
+.btn-scan {
+  background: var(--primary);
+  color: #fff;
+  padding: 0 14px;
+  height: 44px;
+  font-size: 14px;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-scan.active { background: var(--danger); }
+
+/* STRICTLY COMPACT INLINE SCANNER (115px) */
+.scanner-strip {
+  background: var(--card);
+  border: 1.5px solid var(--primary);
+  border-radius: 14px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+.scanner-viewport {
+  position: relative;
+  width: 100%;
+  height: 115px !important;
+  max-height: 115px !important;
+  min-height: 115px !important;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.scanner-viewport video {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 115px !important;
+  max-height: 115px !important;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scan-frame {
+  width: 78%;
+  height: 66px;
+  border: 2px solid rgba(16, 185, 129, 0.85);
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35);
+}
+.scan-laser {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 2px;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: laserPulse 1.4s ease-in-out infinite;
+}
+@keyframes laserPulse {
+  0%, 100% { opacity: 0.45; transform: translateY(-10px); }
+  50% { opacity: 1; transform: translateY(10px); }
+}
+.scan-status-pill {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  background: rgba(11, 18, 32, 0.78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 99px;
+  max-width: 58%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scan-ctrl-bar {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  display: flex;
+  gap: 5px;
+  z-index: 3;
+}
+.scan-mini-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(11, 18, 32, 0.8);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 14px;
+  padding: 0;
+}
+.scan-mini-btn.close { background: rgba(239, 68, 68, 0.85); }
+.scan-manual-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.scan-manual-row input { padding: 7px 10px; height: 38px; }
+.scan-manual-row button { height: 38px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+.scan-test-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.scan-test-row::-webkit-scrollbar { display: none; }
+.scan-chip {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Category Pills */
+.cat-bar {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  scrollbar-width: none;
+}
+.cat-bar::-webkit-scrollbar { display: none; }
+.cat-pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cat-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Product Grid */
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (min-width: 640px) {
+  .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .prod-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.prod-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color .15s, transform .08s;
+  min-height: 112px;
+}
+.prod-card:active { transform: scale(0.98); }
+.prod-card.in-cart {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, var(--primary-soft), var(--card));
+}
+.prod-qty-badge {
+  position: absolute;
+  top: -7px;
+  right: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  box-shadow: 0 2px 8px rgba(16,185,129,0.4);
+}
+.prod-unit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--info-soft);
+  color: var(--info);
+  width: fit-content;
+}
+.prod-unit-tag.pcs { background: var(--card-2); color: var(--muted); }
+.prod-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.prod-bc {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 2px;
+}
+.prod-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.stock-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--card-2);
+  color: var(--muted);
+}
+.stock-pill.low { background: var(--danger-soft); color: var(--danger); }
+
+/* Unified Bottom Dock (Floating Bill Bar stacked ABOVE Bottom Nav) */
+.bottom-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.bill-bar-wrap {
+  padding: 0 10px 8px 10px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+.bill-bar {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff;
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.45);
+  cursor: pointer;
+}
+.bill-bar-left { display: flex; flex-direction: column; }
+.bill-bar-count { font-size: 12px; opacity: 0.92; font-weight: 600; }
+.bill-bar-total { font-size: 17px; font-weight: 800; }
+.bill-bar-btn {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bottom-nav {
+  pointer-events: auto;
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+  height: calc(var(--nav-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.nav-item {
+  background: transparent;
+  border-radius: 0;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 2px;
+}
+.nav-item .nav-ico { font-size: 20px; line-height: 1; }
+.nav-item.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Inventory Tab */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.info-banner {
+  background: var(--primary-soft);
+  border: 1px solid rgba(16,185,129,0.35);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.inv-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px;
+  margin-bottom: 9px;
+}
+.inv-card.selected { border-color: var(--danger); background: var(--danger-soft); }
+.inv-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.inv-title { font-size: 15px; font-weight: 700; }
+.inv-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.profit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-top: 5px;
+}
+.profit-badge.loss { background: var(--danger-soft); color: var(--danger); }
+.inv-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.mini-field label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+.mini-field input { padding: 7px 8px; text-align: right; font-weight: 700; }
+.inv-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Credit Book */
+.hero-card {
+  background: linear-gradient(135deg, rgba(16,185,129,0.22), var(--card));
+  border: 1px solid rgba(16,185,129,0.4);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.hero-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.hero-val { font-size: 28px; font-weight: 900; margin: 4px 0 10px 0; }
+.cust-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.cust-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cust-bal { font-size: 18px; font-weight: 800; text-align: right; }
+.cust-bal.due { color: var(--danger); }
+.cust-bal.clear { color: var(--primary); }
+.cust-bal.adv { color: var(--info); }
+.tx-list {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+}
+.tx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  background: var(--card-2);
+  padding: 6px 8px;
+  border-radius: 9px;
+}
+.tx-del {
+  background: transparent;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  padding: 0;
+  border-radius: 6px;
+}
+.tx-del:hover { background: var(--danger-soft); color: var(--danger); }
+
+/* Reports */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (min-width: 700px) {
+  .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px;
+}
+.kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi-num { font-size: 18px; font-weight: 800; margin-top: 4px; }
+.kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 120px;
+  padding-top: 14px;
+}
+.chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+.bar-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 82px;
+  width: 100%;
+  justify-content: center;
+}
+.bar { width: 10px; border-radius: 4px 4px 0 0; min-height: 3px; }
+.bar.rev { background: var(--info); }
+.bar.prof { background: var(--primary); }
+.bar-lbl { font-size: 10px; color: var(--muted); }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding: 16px; }
+}
+.modal-sheet {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 540px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 640px) {
+  .modal-sheet { border-radius: 18px; max-height: 88dvh; }
+}
+.modal-head {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.modal-title { font-size: 16px; font-weight: 800; }
+.modal-body {
+  padding: 14px 15px;
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-foot {
+  padding: 12px 15px calc(12px + var(--safe-b)) 15px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+.form-group { margin-bottom: 11px; }
+.form-group label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Cart & Checkout */
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin-bottom: 7px;
+}
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  font-size: 16px;
+  padding: 0;
+}
+.disc-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0;
+}
+.seg-toggle {
+  display: inline-flex;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 2px;
+}
+.seg-toggle button {
+  padding: 5px 11px;
+  font-size: 12px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+}
+.seg-toggle button.active {
+  background: var(--primary);
+  color: #fff;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.quick-chip {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.summary-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  margin: 10px 0;
+}
+.sum-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  margin-bottom: 5px;
+}
+.sum-line.total {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--primary);
+  border-top: 1px dashed var(--border);
+  padding-top: 7px;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+.pay-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+.pay-tab {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  padding: 9px 6px;
+  font-size: 13px;
+}
+.pay-tab.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Thermal Receipt Preview */
+.receipt-paper {
+  background: #ffffff;
+  color: #111827;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Sinhala", monospace;
+  padding: 16px 14px;
+  border-radius: 10px;
+  max-width: 340px;
+  margin: 0 auto 12px auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.rc-center { text-align: center; }
+.rc-hr { border: none; border-top: 1px dashed #9ca3af; margin: 8px 0; }
+.rc-row { display: flex; justify-content: space-between; gap: 8px; }
+.rc-bold { font-weight: 800; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: calc(64px + var(--safe-t));
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: #0f172a;
+  color: #fff;
+  border: 1px solid var(--primary);
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Print 80mm */
+@media print {
+  body * { visibility: hidden !important; }
+  #receiptPrintArea, #receiptPrintArea * { visibility: visible !important; }
+  #receiptPrintArea {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-logo">IS</div>
+    <div class="brand-text">
+      <div class="brand-title" id="hdrShopName">Induwara Stores</div>
+      <div class="brand-sub" id="hdrShopSub">ඉඳුවර ස්ටෝර්ස්</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-bill-top" onclick="openCartModal()">🧾 <span id="lblBillTop">බිල</span> (<span id="topCartCount">0</span>)</button>
+    <button class="btn-icon" id="btnTheme" onclick="toggleTheme()" title="Theme">☀️</button>
+    <button class="btn-lang" id="btnLang" onclick="toggleLang()">EN</button>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- TAB 1: POS BILLING -->
+  <section id="tab-pos" class="tab-section active">
+    <div class="quick-box">
+      <div class="quick-head" onclick="toggleQuickAdd()">
+        <span>⚡ <span data-t="quickAddTitle">ක්ෂණිකව බිලට දාන්න (Quick Add)</span></span>
+        <span id="quickArrow">▾</span>
+      </div>
+      <div id="quickAddBody" class="quick-body">
+        <input type="text" id="qaName" data-ph="itemNamePh" placeholder="බඩුවේ නම...">
+        <div class="quick-row-2">
+          <input type="number" id="qaQty" value="1" min="0.01" step="any" placeholder="1">
+          <input type="number" id="qaCost" min="0" step="any" data-ph="costPh" placeholder="ගත්ත Rs.">
+          <input type="number" id="qaPrice" min="0" step="any" data-ph="sellPh" placeholder="විකුණන Rs.">
+          <button class="btn-primary" style="height:42px;padding:0 12px;white-space:nowrap;" onclick="quickAddItem()">+ <span data-t="toBill">බිලට</span></button>
+        </div>
+        <label class="check-line">
+          <input type="checkbox" id="qaSaveInv">
+          <span data-t="saveToInv">බඩු ලැයිස්තුවටත් Save කරන්න</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="s-ico">🔍</span>
+        <input type="search" id="posSearch" oninput="renderPosProducts()" data-ph="searchPosPh" placeholder="බඩුවේ නම හෝ Barcode සොයන්න...">
+      </div>
+      <button class="btn-scan" id="btnScanToggle" onclick="toggleScanner('pos')">📷 Scan</button>
+    </div>
+
+    <!-- COMPACT INLINE BARCODE SCANNER (Strictly 115px height) -->
+    <div id="scannerStrip" class="scanner-strip hidden">
+      <div class="scanner-viewport">
+        <video id="scanVideo" autoplay playsinline webkit-playsinline muted></video>
+        <div class="scan-overlay">
+          <div class="scan-frame"><div class="scan-laser"></div></div>
+        </div>
+        <div class="scan-status-pill" id="scanStatus">📷 Camera සූදානම්...</div>
+        <div class="scan-ctrl-bar">
+          <button class="scan-mini-btn" onclick="switchCamera()" title="Switch Camera">🔄</button>
+          <button class="scan-mini-btn" id="btnTorch" onclick="toggleTorch()" title="Flash">🔦</button>
+          <button class="scan-mini-btn" onclick="triggerPhotoScan()" title="Photo Scan">📸</button>
+          <button class="scan-mini-btn close" onclick="stopScanner()" title="Close">✕</button>
+        </div>
+      </div>
+      <input type="file" id="photoScanInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoScan(event)">
+      <div class="scan-manual-row">
+        <input type="text" id="manualBarcodeInput" placeholder="Barcode අංකය ටයිප් කරන්න..." onkeydown="if(event.key==='Enter')submitManualBarcode()">
+        <button class="btn-primary" onclick="submitManualBarcode()">OK</button>
+        <button class="btn-secondary" onclick="triggerPhotoScan()">📸 ෆොටෝ</button>
+      </div>
+      <div class="scan-test-row">
+        <span style="font-size:11px;color:var(--muted);align-self:center;flex-shrink:0;">⚡ Test:</span>
+        <button class="scan-chip" onclick="onBarcodeDetected('4791000100011')">සම්බා හාල්</button>
+        <button class="scan-chip" onclick="onBarcodeDetected('4791000100035')">සුදු සීනි</button>
+        <button class="scan-chip" onclick="onBarcodeDetected('4791000100066')">පොල් තෙල්</button>
+        <button class="scan-chip" onclick="onBarcodeDetected('479999' + Math.floor(1000000+Math.random()*8999999))">+ නව Barcode</button>
+      </div>
+    </div>
+
+    <div id="catBar" class="cat-bar"></div>
+
+    <div id="heldNotice" class="hidden" style="margin-bottom:8px;"></div>
+
+    <div id="posProdGrid" class="prod-grid"></div>
+  </section>
+
+  <!-- TAB 2: INVENTORY & PRICES -->
+  <section id="tab-inv" class="tab-section">
+    <div class="toolbar">
+      <button class="btn-primary" onclick="openProductModal()">+ <span data-t="addProd">අලුත් බඩුවක්</span></button>
+      <button class="btn-secondary" onclick="openBulkModal()">📋 <span data-t="bulkAdd">එකවර ගොඩක් දාන්න</span></button>
+      <button class="btn-secondary" id="btnMultiSelect" onclick="toggleInvSelectMode()">☑️ <span data-t="selectDel">තෝරා මකන්න</span></button>
+      <button class="btn-danger hidden" id="btnDelSelected" onclick="deleteSelectedProducts()">🗑️ මකන්න (<span id="selCount">0</span>)</button>
+      <button class="btn-danger" onclick="clearAllProducts()">🗑️ <span data-t="clearAll">සියල්ල මකන්න</span></button>
+    </div>
+
+    <div class="info-banner">
+      💡 <span data-t="invTip">සෑම බඩුවකම <b>ගත්ත මිල (Cost)</b>, <b>විකුණන මිල (Selling)</b> සහ <b>Stock</b> කෙලින්ම කොටුවේ වෙනස් කරන්න — ඒ මොහොතේම Save වී සැබෑ ලාභය පෙන්වයි!</span>
+    </div>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="s-ico">🔍</span>
+        <input type="search" id="invSearch" oninput="renderInventory()" data-ph="searchInvPh" placeholder="බඩු සොයන්න (නම හෝ Barcode)...">
+      </div>
+      <button class="btn-secondary" id="btnLowFilter" onclick="toggleLowStockFilter()" style="height:44px;white-space:nowrap;">⚠️ Low</button>
+    </div>
+
+    <div id="invList"></div>
+  </section>
+
+  <!-- TAB 3: CREDIT BOOK -->
+  <section id="tab-credit" class="tab-section">
+    <div class="hero-card">
+      <div class="hero-label" data-t="totalCreditDue">මුළු ණය ශේෂය (Total Credit Due)</div>
+      <div class="hero-val" id="totalCreditVal">Rs. 0.00</div>
+      <div class="toolbar" style="margin-bottom:0;">
+        <button class="btn-primary" onclick="openCustomerModal()">+ <span data-t="newCustomer">නව පාරිභෝගිකයෙක්</span></button>
+        <button class="btn-secondary" onclick="openCreditTxModal('credit')">+ <span data-t="addCreditNote">ණය සටහනක්</span></button>
+        <button class="btn-danger" onclick="clearAllCustomers()">🗑️ <span data-t="clearCredits">සියලුම ණය කාරයෝ මකන්න</span></button>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="s-ico">🔍</span>
+        <input type="search" id="creditSearch" oninput="renderCreditBook()" placeholder="පාරිභෝගිකයාගේ නම හෝ දුරකථන අංකය...">
+      </div>
+    </div>
+
+    <div id="creditList"></div>
+  </section>
+
+  <!-- TAB 4: REPORTS & SETTINGS -->
+  <section id="tab-reports" class="tab-section">
+    <div class="cat-bar" id="repPeriodBar">
+      <button class="cat-pill active" data-p="today" onclick="setReportPeriod('today', this)">අද (Today)</button>
+      <button class="cat-pill" data-p="week" onclick="setReportPeriod('week', this)">දින 7 (Week)</button>
+      <button class="cat-pill" data-p="month" onclick="setReportPeriod('month', this)">මේ මාසය</button>
+      <button class="cat-pill" data-p="all" onclick="setReportPeriod('all', this)">සියල්ල (All)</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">මුළු ආදායම (Revenue)</div>
+        <div class="kpi-num" style="color:var(--info);" id="kpiRev">Rs. 0.00</div>
+        <div class="kpi-sub" id="kpiBills">බිල් 0 ක්</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">බඩු පිරිවැය (Cost)</div>
+        <div class="kpi-num" id="kpiCost">Rs. 0.00</div>
+        <div class="kpi-sub" id="kpiDisc">වට්ටම්: Rs. 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ශුද්ධ ලාභය (Net Profit)</div>
+        <div class="kpi-num" style="color:var(--primary);" id="kpiProfit">Rs. 0.00</div>
+        <div class="kpi-sub" id="kpiMargin">ලාභ % : 0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">මුළු ණය ශේෂය</div>
+        <div class="kpi-num" style="color:var(--warn);" id="kpiCredit">Rs. 0.00</div>
+        <div class="kpi-sub" id="kpiLowStock">අඩු තොග: 0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <b style="font-size:14px;">📈 දින 7 ආදායම සහ ලාභය</b>
+        <span style="font-size:11px;color:var(--muted);">🔵 ආදායම &nbsp; 🟢 ලාභය</span>
+      </div>
+      <div id="weekChart" class="chart-bars"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <b style="font-size:14px;">🧾 බිල් ඉතිහාසය (Sales History)</b>
+        <button class="btn-secondary btn-sm" onclick="exportSalesCSV()">📥 CSV Export</button>
+      </div>
+      <div id="salesHistoryList"></div>
+    </div>
+
+    <div class="card">
+      <b style="font-size:14px;display:block;margin-bottom:10px;">🏪 කඩේ විස්තර සහ Backup (Settings)</b>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>කඩේ නම (English)</label>
+          <input type="text" id="setShopName">
+        </div>
+        <div class="form-group">
+          <label>කඩේ නම (සිංහල)</label>
+          <input type="text" id="setShopSub">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>දුරකථන අංකය</label>
+          <input type="tel" id="setShopPhone">
+        </div>
+        <div class="form-group">
+          <label>ලිපිනය</label>
+          <input type="text" id="setShopAddr">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>බිලේ යටින් සටහන (Receipt Footer)</label>
+        <input type="text" id="setShopFooter">
+      </div>
+      <div class="toolbar">
+        <button class="btn-primary" onclick="saveSettings()">💾 විස්තර Save කරන්න</button>
+        <button class="btn-secondary" onclick="exportBackupJSON()">⬇️ Backup (JSON)</button>
+        <button class="btn-secondary" onclick="document.getElementById('restoreInput').click()">⬆️ Restore</button>
+        <input type="file" id="restoreInput" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(239,68,68,0.35);">
+      <b style="font-size:14px;color:var(--danger);display:block;margin-bottom:8px;">🧹 දත්ත පිරිසිදු කරන්න (Data Cleanup)</b>
+      <div class="toolbar" style="margin-bottom:0;">
+        <button class="btn-danger btn-sm" onclick="clearSalesHistory()">බිල් ඉතිහාසය මකන්න</button>
+        <button class="btn-danger btn-sm" onclick="clearAllCustomers()">ණය පොත මකන්න</button>
+        <button class="btn-danger btn-sm" onclick="clearAllProducts()">බඩු සියල්ල මකන්න</button>
+        <button class="btn-secondary btn-sm" onclick="resetDemoProducts()">🔄 Sample බඩු නැවත දාන්න</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- UNIFIED BOTTOM DOCK -->
+<div class="bottom-dock">
+  <div id="floatingBillWrap" class="bill-bar-wrap hidden">
+    <div class="bill-bar" onclick="openCartModal()">
+      <div class="bill-bar-left">
+        <span class="bill-bar-count" id="fbCount">අයිතම 0 ක් බිලේ ඇත</span>
+        <span class="bill-bar-total" id="fbTotal">Rs. 0.00</span>
+      </div>
+      <div class="bill-bar-btn">🧾 බිල හදන්න →</div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="pos" onclick="switchTab('pos')">
+      <span class="nav-ico">🧾</span>
+      <span data-t="navPos">බිල හදන්න</span>
+    </button>
+    <button class="nav-item" data-tab="inv" onclick="switchTab('inv')">
+      <span class="nav-ico">📦</span>
+      <span data-t="navInv">බඩු & ගණන්</span>
+    </button>
+    <button class="nav-item" data-tab="credit" onclick="switchTab('credit')">
+      <span class="nav-ico">📒</span>
+      <span data-t="navCredit">ණය පොත</span>
+    </button>
+    <button class="nav-item" data-tab="reports" onclick="switchTab('reports')">
+      <span class="nav-ico">📊</span>
+      <span data-t="navRep">වාර්තා</span>
+    </button>
+  </nav>
+</div>
+
+<!-- MODAL: CART & CHECKOUT -->
+<div id="cartModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('cartModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title">🧾 බිල සාදන්න (Checkout)</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-secondary btn-sm" onclick="holdCurrentBill()">⏸ Hold</button>
+        <button class="btn-danger btn-sm" onclick="clearCart()">🗑️</button>
+        <button class="btn-icon" onclick="closeModal('cartModal')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="cartItemsList"></div>
+
+      <div id="checkoutControls">
+        <div class="disc-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+            <b style="font-size:13px;">🏷️ වට්ටම (Discount)</b>
+            <div class="seg-toggle">
+              <button id="discTypePct" class="active" onclick="setDiscType('pct')">%</button>
+              <button id="discTypeRs" onclick="setDiscType('rs')">Rs.</button>
+            </div>
+          </div>
+          <input type="number" id="discInput" min="0" step="any" placeholder="0" oninput="updateCheckoutTotals()">
+          <div id="discQuickChips" class="chip-row"></div>
+        </div>
+
+        <div class="summary-box">
+          <div class="sum-line"><span>මුළු එකතුව (Subtotal)</span><b id="chkSub">Rs. 0.00</b></div>
+          <div class="sum-line" id="chkDiscRow" style="color:var(--warn);"><span>වට්ටම (Discount)</span><b id="chkDisc">- Rs. 0.00</b></div>
+          <div class="sum-line" style="font-size:12px;color:var(--muted);"><span>මෙම බිලේ ශුද්ධ ලාභය</span><span id="chkProfit" style="color:var(--primary);font-weight:700;">Rs. 0.00</span></div>
+          <div class="sum-line total"><span>ගෙවිය යුතු මුදල</span><span id="chkNet">Rs. 0.00</span></div>
+        </div>
+
+        <div class="pay-tabs">
+          <button class="pay-tab active" data-pm="cash" onclick="setPayMethod('cash')">💵 මුදල්</button>
+          <button class="pay-tab" data-pm="card" onclick="setPayMethod('card')">💳 කාඩ්</button>
+          <button class="pay-tab" data-pm="credit" onclick="setPayMethod('credit')">📒 ණයට</button>
+        </div>
+
+        <div id="cashPayBox" class="card" style="margin-bottom:0;">
+          <label style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px;">දුන් මුදල (Cash Received Rs.)</label>
+          <input type="number" id="cashTendered" min="0" step="any" placeholder="දුන් මුදල..." oninput="updateChangeDisplay()">
+          <div class="chip-row">
+            <button class="quick-chip" onclick="setExactCash()">හරි ගාන</button>
+            <button class="quick-chip" onclick="setCashVal(100)">100</button>
+            <button class="quick-chip" onclick="setCashVal(500)">500</button>
+            <button class="quick-chip" onclick="setCashVal(1000)">1000</button>
+            <button class="quick-chip" onclick="setCashVal(5000)">5000</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:15px;">
+            <span>ඉතිරි දෙන්න (Change):</span>
+            <b id="chkChange" style="color:var(--primary);">Rs. 0.00</b>
+          </div>
+        </div>
+
+        <div id="creditPayBox" class="card hidden" style="margin-bottom:0;">
+          <label style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px;">ණය පාරිභෝගිකයා තෝරන්න</label>
+          <div style="display:flex;gap:6px;">
+            <select id="chkCreditCust"></select>
+            <button class="btn-secondary" style="white-space:nowrap;" onclick="openCustomerModal(true)">+ නව</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" style="flex:1;height:46px;font-size:15px;" onclick="completeSale()">✅ බිල සාදන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RECEIPT VIEW -->
+<div id="receiptModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('receiptModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title">🧾 බිල්පත (Receipt)</div>
+      <button class="btn-icon" onclick="closeModal('receiptModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="receiptPrintArea" class="receipt-paper"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-primary" onclick="downloadReceiptPNG()">🖼️ Image Save (PNG)</button>
+        <button class="btn-primary" style="background:#16a34a;" onclick="shareReceiptWhatsApp()">💬 WhatsApp යවන්න</button>
+        <button class="btn-secondary" onclick="copyReceiptText()">📋 Copy කරන්න</button>
+        <button class="btn-secondary" onclick="window.print()">🖨️ Print කරන්න</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: KG WEIGHT PICKER -->
+<div id="weightModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('weightModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="wtTitle">⚖️ බර තෝරන්න</div>
+      <button class="btn-icon" onclick="closeModal('weightModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="wtPriceInfo"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+        <button class="btn-secondary" onclick="addWeightQty(0.1)">100g</button>
+        <button class="btn-secondary" onclick="addWeightQty(0.25)">250g</button>
+        <button class="btn-secondary" onclick="addWeightQty(0.5)">500g</button>
+        <button class="btn-secondary" onclick="addWeightQty(0.75)">750g</button>
+        <button class="btn-primary" onclick="addWeightQty(1)">1 kg</button>
+        <button class="btn-secondary" onclick="addWeightQty(2)">2 kg</button>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>වෙනත් බර (kg)</label>
+          <input type="number" id="wtCustomKg" step="any" min="0.01" placeholder="උදා: 1.5">
+        </div>
+        <div class="form-group">
+          <label>හෝ ග්‍රෑම් (g)</label>
+          <input type="number" id="wtCustomG" step="any" min="1" placeholder="උදා: 350">
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="addCustomWeight()">+ බිලට එකතු කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT PRODUCT -->
+<div id="prodModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('prodModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="pmTitle">+ අලුත් බඩුවක්</div>
+      <button class="btn-icon" onclick="closeModal('prodModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="pmId">
+      <input type="hidden" id="pmAutoAddCart" value="0">
+      <div class="form-group">
+        <label>බඩුවේ නම *</label>
+        <input type="text" id="pmName" placeholder="උදා: සම්බා හාල් 1kg">
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>ගත්ත මිල (Cost Rs.)</label>
+          <input type="number" id="pmCost" min="0" step="any" placeholder="0" oninput="updatePmProfit()">
+        </div>
+        <div class="form-group">
+          <label>විකුණන මිල (Selling Rs.) *</label>
+          <input type="number" id="pmPrice" min="0" step="any" placeholder="0" oninput="updatePmProfit()">
+        </div>
+      </div>
+      <div id="pmProfitPreview" class="profit-badge" style="margin-bottom:10px;">ලාභය: Rs. 0.00 (0%)</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>වර්ගය (Category)</label>
+          <select id="pmCat">
+            <option value="සහල්/ධාන්‍ය">සහල්/ධාන්‍ය</option>
+            <option value="කිරි/බීම">කිරි/බීම</option>
+            <option value="එළවළු/පලතුරු">එළවළු/පලතුරු</option>
+            <option value="ගෘහස්ථ">ගෘහස්ථ</option>
+            <option value="වෙනත්">වෙනත්</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ඒකකය (Unit)</label>
+          <select id="pmUnit">
+            <option value="pcs">pcs / පැකට්</option>
+            <option value="kg">kg (කිලෝ)</option>
+            <option value="L">L / බෝතල්</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>තොගය (Stock)</label>
+          <input type="number" id="pmStock" value="20" step="any">
+        </div>
+        <div class="form-group">
+          <label>Barcode අංකය (විකල්ප)</label>
+          <div style="display:flex;gap:5px;">
+            <input type="text" id="pmBarcode" placeholder="479...">
+            <button type="button" class="btn-secondary btn-sm" onclick="scanIntoProductModal()">📷</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" style="flex:1;" id="pmSaveBtn" onclick="saveProductModal()">💾 Save කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: BULK ADD PRODUCTS -->
+<div id="bulkModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('bulkModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title">📋 එකවර බඩු ගොඩක් දාන්න</div>
+      <button class="btn-icon" onclick="closeModal('bulkModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="info-banner">
+        පේළියකට එක බඩුව ගානේ ටයිප් කරන්න:<br>
+        <code>නම - ගත්තමිල - විකුණනමිල</code> හෝ <code>නම - විකුණනමිල</code><br>
+        උදා:<br>
+        <code>රතු කැකුළු 1kg - 195 - 220</code><br>
+        <code>සන්ලයිට් සබන් - 135 - 160</code><br>
+        <code>පාන් ගෙඩිය - 140</code>
+      </div>
+      <textarea id="bulkText" rows="7" placeholder="බඩු ලැයිස්තුව මෙහි ටයිප් හෝ Paste කරන්න..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" style="flex:1;" onclick="processBulkAdd()">✅ සේරම එකතු කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CUSTOMER ADD/EDIT -->
+<div id="custModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('custModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="cmTitle">+ නව ණය පාරිභෝගිකයෙක්</div>
+      <button class="btn-icon" onclick="closeModal('custModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cmId">
+      <div class="form-group">
+        <label>නම *</label>
+        <input type="text" id="cmName" placeholder="උදා: කමල් පෙරේරා">
+      </div>
+      <div class="form-group">
+        <label>දුරකථන අංකය (WhatsApp සඳහා)</label>
+        <input type="tel" id="cmPhone" placeholder="0771234567">
+      </div>
+      <div class="form-group" id="cmOpeningWrap">
+        <label>ආරම්භක ණය මුදල (Rs. - තිබේ නම්)</label>
+        <input type="number" id="cmOpening" min="0" step="any" placeholder="0">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" style="flex:1;" onclick="saveCustomerModal()">💾 Save කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CREDIT TRANSACTION (ADD CREDIT / RECORD PAYMENT) -->
+<div id="creditTxModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('creditTxModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="ctxTitle">💰 ණය ගෙවීමක්</div>
+      <button class="btn-icon" onclick="closeModal('creditTxModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ctxType">
+      <div class="form-group">
+        <label>පාරිභෝගිකයා</label>
+        <select id="ctxCustSelect" onchange="updateCtxBalanceInfo()"></select>
+      </div>
+      <div id="ctxBalInfo" class="info-banner" style="margin-bottom:10px;"></div>
+      <div class="form-group">
+        <label>මුදල (Rs.) *</label>
+        <input type="number" id="ctxAmount" min="0.01" step="any" placeholder="0" oninput="checkOverpayment()">
+      </div>
+      <div id="overpayBox" class="card hidden" style="border-color:var(--info);background:var(--info-soft);">
+        <div id="overpayMsg" style="font-size:13px;font-weight:700;margin-bottom:7px;"></div>
+        <label class="check-line" style="color:var(--text);">
+          <input type="checkbox" id="ctxKeepAdvance" checked>
+          <span>ඉතිරි මුදල <b>අත්තිකාරම් (Advance)</b> ලෙස තබන්න (නැතිනම් ඉතිරි මුදල ආපසු දෙන්න)</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label>සටහන (විකල්ප)</label>
+        <input type="text" id="ctxNote" placeholder="උදා: බඩු ගත්තා / මුදල් ගෙව්වා">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" style="flex:1;" onclick="saveCreditTx()">✅ සටහන් කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- Optional ZXing library for iPhone Safari live barcode scanning (graceful offline fallback built-in) -->
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" async></script>
+
+<script>
+(function(){
+  'use strict';
+
+  // Prevent iOS pinch/double-tap zoom
+  document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+  document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', e => {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 280) {
+      if (!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+
+  // Safe Storage Wrapper
+  const STORE_KEY = 'induwara_pos_v5';
+  const memFallback = {};
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch(e) {}
+    return memFallback.data || null;
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+    memFallback.data = state;
+  }
+
+  const DEFAULT_PRODUCTS = [
+    { id:'p1', name:'සම්බා හාල් 1kg', cat:'සහල්/ධාන්‍ය', unit:'kg', cost:215, price:240, stock:50, barcode:'4791000100011' },
+    { id:'p2', name:'නාඩු හාල් 1kg', cat:'සහල්/ධාන්‍ය', unit:'kg', cost:198, price:220, stock:50, barcode:'4791000100028' },
+    { id:'p3', name:'සුදු සීනි 1kg', cat:'සහල්/ධාන්‍ය', unit:'kg', cost:235, price:260, stock:40, barcode:'4791000100035' },
+    { id:'p4', name:'පරිප්පු 1kg', cat:'සහල්/ධාන්‍ය', unit:'kg', cost:285, price:320, stock:35, barcode:'4791000100042' },
+    { id:'p5', name:'පාන් පිටි 1kg', cat:'සහල්/ධාන්‍ය', unit:'kg', cost:170, price:195, stock:30, barcode:'4791000100059' },
+    { id:'p6', name:'පොල් තෙල් බෝතලය', cat:'ගෘහස්ථ', unit:'L', cost:590, price:650, stock:20, barcode:'4791000100066' },
+    { id:'p7', name:'ඇන්කර් කිරිපිටි 400g', cat:'කිරි/බීම', unit:'pcs', cost:960, price:1050, stock:18, barcode:'4791000100073' },
+    { id:'p8', name:'සන්ලයිට් සබන්', cat:'ගෘහස්ථ', unit:'pcs', cost:135, price:160, stock:45, barcode:'4791000100080' },
+    { id:'p9', name:'බිත්තර (1ක්)', cat:'එළවළු/පලතුරු', unit:'pcs', cost:42, price:50, stock:60, barcode:'4791000100097' },
+    { id:'p10', name:'ලොකු ලූණු 1kg', cat:'එළවළු/පලතුරු', unit:'kg', cost:240, price:280, stock:25, barcode:'4791000100103' },
+    { id:'p11', name:'අල 1kg', cat:'එළවළු/පලතුරු', unit:'kg', cost:290, price:340, stock:22, barcode:'4791000100110' },
+    { id:'p12', name:'තේ කොළ 100g', cat:'කිරි/බීම', unit:'pcs', cost:220, price:260, stock:28, barcode:'4791000100127' }
+  ];
+
+  const DEFAULT_CUSTOMERS = [
+    { id:'c1', name:'සුනිල් බණ්ඩාර', phone:'0772345678', balance:1250, txs:[
+      { id:'t1', type:'credit', amount:1250, note:'සිල්ලර බඩු', date: new Date().toISOString() }
+    ]}
+  ];
+
+  let state = loadStore() || {
+    lang: 'si',
+    theme: 'dark',
+    settings: {
+      shopName: 'Induwara Stores',
+      shopSub: 'ඉඳුවර ස්ටෝර්ස්',
+      phone: '077 000 0000',
+      address: 'ශ්‍රී ලංකාව',
+      footer: 'නැවත එන්න — ස්තූතියි! (Thank You)'
+    },
+    products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+    customers: JSON.parse(JSON.stringify(DEFAULT_CUSTOMERS)),
+    sales: [],
+    billSeq: 1001
+  };
+
+  // Runtime state
+  let activeTab = 'pos';
+  let activeCat = 'ALL';
+  let cart = [];
+  let heldBill = null;
+  let discType = 'pct'; // 'pct' or 'rs'
+  let payMethod = 'cash';
+  let currentReceipt = null;
+  let weightProdId = null;
+  let invSelectMode = false;
+  let selectedInvIds = new Set();
+  let lowStockOnly = false;
+  let reportPeriod = 'today';
+  let fromCheckoutNewCust = false;
+
+  // Helpers
+  const $ = id => document.getElementById(id);
+  const uid = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  const fmt = n => 'Rs. ' + (Number(n)||0).toLocaleString('en-LK', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  const fmtShort = n => (Number(n)||0).toLocaleString('en-LK', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function beep(freq=1100, dur=0.09) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      g.gain.value = 0.14;
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+      if (navigator.vibrate) navigator.vibrate(40);
+    } catch(e) {}
+  }
+
+  // Translations
+  const I18N = {
+    si: {
+      quickAddTitle:'ක්ෂණිකව බිලට දාන්න (Quick Add)', toBill:'බිලට', saveToInv:'බඩු ලැයිස්තුවටත් Save කරන්න',
+      addProd:'අලුත් බඩුවක්', bulkAdd:'එකවර ගොඩක් දාන්න', selectDel:'තෝරා මකන්න', clearAll:'සියල්ල මකන්න',
+      totalCreditDue:'මුළු ණය ශේෂය (Total Credit Due)', newCustomer:'නව පාරිභෝගිකයෙක්', addCreditNote:'ණය සටහනක්',
+      clearCredits:'සියලුම ණය කාරයෝ මකන්න', navPos:'බිල හදන්න', navInv:'බඩු & ගණන්', navCredit:'ණය පොත', navRep:'වාර්තා',
+      itemNamePh:'බඩුවේ නම...', costPh:'ගත්ත Rs.', sellPh:'විකුණන Rs.', searchPosPh:'බඩුවේ නම හෝ Barcode සොයන්න...',
+      searchInvPh:'බඩු සොයන්න (නම හෝ Barcode)...', billTop:'බිල'
+    },
+    en: {
+      quickAddTitle:'Quick Add Any Item', toBill:'Add', saveToInv:'Also save to Inventory',
+      addProd:'New Product', bulkAdd:'Bulk Add', selectDel:'Select Delete', clearAll:'Clear All',
+      totalCreditDue:'Total Credit Due', newCustomer:'New Customer', addCreditNote:'Add Credit',
+      clearCredits:'Clear All Credits', navPos:'POS Bill', navInv:'Inventory', navCredit:'Credit Book', navRep:'Reports',
+      itemNamePh:'Item name...', costPh:'Cost Rs.', sellPh:'Sell Rs.', searchPosPh:'Search item name or Barcode...',
+      searchInvPh:'Search products (name or Barcode)...', billTop:'Bill'
+    }
+  };
+
+  function applyLang() {
+    const dict = I18N[state.lang] || I18N.si;
+    document.querySelectorAll('[data-t]').forEach(el => {
+      const k = el.getAttribute('data-t');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-ph]').forEach(el => {
+      const k = el.getAttribute('data-ph');
+      if (dict[k]) el.placeholder = dict[k];
+    });
+    $('lblBillTop').textContent = dict.billTop;
+    $('btnLang').textContent = state.lang === 'si' ? 'EN' : 'සිං';
+  }
+
+  window.toggleLang = function() {
+    state.lang = state.lang === 'si' ? 'en' : 'si';
+    saveStore();
+    applyLang();
+    renderAll();
+  };
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+    $('btnTheme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  window.toggleTheme = function() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveStore();
+    applyTheme();
+  };
+
+  function applyHeader() {
+    $('hdrShopName').textContent = state.settings.shopName || 'Induwara Stores';
+    $('hdrShopSub').textContent = state.settings.shopSub || 'ඉඳුවර ස්ටෝර්ස්';
+    $('setShopName').value = state.settings.shopName || '';
+    $('setShopSub').value = state.settings.shopSub || '';
+    $('setShopPhone').value = state.settings.phone || '';
+    $('setShopAddr').value = state.settings.address || '';
+    $('setShopFooter').value = state.settings.footer || '';
+  }
+
+  // Navigation
+  window.switchTab = function(tab) {
+    activeTab = tab;
+    if (tab !== 'pos' && scannerRunning) stopScanner();
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    $('tab-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    updateBottomBillBar();
+    if (tab === 'inv') renderInventory();
+    if (tab === 'credit') renderCreditBook();
+    if (tab === 'reports') renderReports();
+  };
+
+  window.toggleQuickAdd = function(forceCollapse) {
+    const body = $('quickAddBody');
+    const arrow = $('quickArrow');
+    const hide = typeof forceCollapse === 'boolean' ? forceCollapse : !body.classList.contains('hidden');
+    body.classList.toggle('hidden', hide);
+    arrow.textContent = hide ? '▸' : '▾';
+  };
+
+  // POS Rendering
+  const CATS = ['ALL','සහල්/ධාන්‍ය','කිරි/බීම','එළවළු/පලතුරු','ගෘහස්ථ','වෙනත්'];
+  function renderCats() {
+    $('catBar').innerHTML = CATS.map(c => {
+      const lbl = c === 'ALL' ? (state.lang === 'si' ? 'සියල්ල' : 'All') : c;
+      return `<button class="cat-pill ${activeCat===c?'active':''}" onclick="setCat('${c}')">${esc(lbl)}</button>`;
+    }).join('');
+  }
+  window.setCat = function(c) { activeCat = c; renderCats(); renderPosProducts(); };
+
+  window.renderPosProducts = function() {
+    const q = ($('posSearch').value || '').trim().toLowerCase();
+    const list = state.products.filter(p => {
+      const matchCat = activeCat === 'ALL' || p.cat === activeCat;
+      const matchQ = !q || p.name.toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    // Held bill notice
+    if (heldBill && heldBill.length) {
+      $('heldNotice').classList.remove('hidden');
+      $('heldNotice').innerHTML = `<div class="info-banner" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0;">
+        <span>⏸ Hold කළ බිලක් ඇත (${heldBill.length} items)</span>
+        <button class="btn-primary btn-sm" onclick="recallHeldBill()">නැවත ගන්න</button>
+      </div>`;
+    } else {
+      $('heldNotice').classList.add('hidden');
+    }
+
+    if (!list.length) {
+      $('posProdGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px 12px;color:var(--muted);">
+        බඩු කිසිවක් හමු නොවීය.<br><button class="btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('inv');openProductModal()">+ අලුත් බඩුවක් දාන්න</button>
+      </div>`;
+      return;
+    }
+
+    $('posProdGrid').innerHTML = list.map(p => {
+      const inC = cart.find(c => c.prodId === p.id);
+      const qtyTxt = inC ? (p.unit === 'kg' ? `${Number(inC.qty.toFixed(3))}kg` : `${inC.qty}`) : '';
+      const low = Number(p.stock) <= 5;
+      return `<div class="prod-card ${inC?'in-cart':''}" onclick="tapProduct('${p.id}')">
+        ${inC ? `<div class="prod-qty-badge">${qtyTxt}</div>` : ''}
+        <div>
+          <div class="prod-unit-tag ${p.unit==='kg'?'':'pcs'}">${p.unit==='kg'?'⚖️ kg':'📦 '+esc(p.unit)}</div>
+          <div class="prod-name" style="margin-top:5px;">${esc(p.name)}</div>
+          ${p.barcode ? `<div class="prod-bc">▮ ${esc(p.barcode)}</div>` : ''}
+        </div>
+        <div class="prod-foot">
+          <div class="prod-price">${fmt(p.price)}</div>
+          <div class="stock-pill ${low?'low':''}">${Number(p.stock)||0}</div>
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  window.tapProduct = function(id) {
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    if (p.unit === 'kg') {
+      weightProdId = id;
+      $('wtTitle').textContent = '⚖️ ' + p.name;
+      $('wtPriceInfo').textContent = `1 kg මිල: ${fmt(p.price)}`;
+      $('wtCustomKg').value = '';
+      $('wtCustomG').value = '';
+      openModal('weightModal');
+      return;
+    }
+    addToCart(p, 1);
+  };
+
+  window.addWeightQty = function(kg) {
+    const p = state.products.find(x => x.id === weightProdId);
+    if (p) addToCart(p, kg);
+    closeModal('weightModal');
+  };
+
+  window.addCustomWeight = function() {
+    const kgVal = parseFloat($('wtCustomKg').value);
+    const gVal = parseFloat($('wtCustomG').value);
+    let qty = 0;
+    if (kgVal > 0) qty = kgVal;
+    else if (gVal > 0) qty = gVal / 1000;
+    if (qty <= 0) return showToast('කරුණාකර නිවැරදි බරක් දමන්න');
+    addWeightQty(qty);
+  };
+
+  function addToCart(p, qty) {
+    const existing = cart.find(c => c.prodId === p.id);
+    if (existing) {
+      existing.qty = Math.round((existing.qty + qty) * 1000) / 1000;
+    } else {
+      cart.push({
+        id: uid('ci'),
+        prodId: p.id,
+        name: p.name,
+        unit: p.unit || 'pcs',
+        cost: Number(p.cost) || 0,
+        price: Number(p.price) || 0,
+        qty: Math.round(qty * 1000) / 1000
+      });
+    }
+    beep(950, 0.05);
+    updateBottomBillBar();
+    renderPosProducts();
+    showToast(`+ ${p.name}`);
+  }
+
+  window.quickAddItem = function() {
+    const name = $('qaName').value.trim();
+    const qty = parseFloat($('qaQty').value) || 1;
+    const cost = parseFloat($('qaCost').value) || 0;
+    const price = parseFloat($('qaPrice').value);
+    if (!name) return showToast('බඩුවේ නම ටයිප් කරන්න');
+    if (isNaN(price) || price <= 0) return showToast('විකුණන මිල (Rs.) දමන්න');
+    let prodId = null;
+    if ($('qaSaveInv').checked) {
+      const np = { id: uid('p'), name, cat:'වෙනත්', unit:'pcs', cost, price, stock:20, barcode:'' };
+      state.products.unshift(np);
+      prodId = np.id;
+      saveStore();
+    }
+    cart.push({ id: uid('ci'), prodId, name, unit:'pcs', cost, price, qty });
+    $('qaName').value = '';
+    $('qaQty').value = '1';
+    $('qaCost').value = '';
+    $('qaPrice').value = '';
+    beep(950, 0.06);
+    updateBottomBillBar();
+    renderPosProducts();
+    showToast(`✅ ${name} බිලට දැම්මා`);
+  };
+
+  function calcCartMetrics() {
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const totalCost = cart.reduce((s, i) => s + i.cost * i.qty, 0);
+    const rawDisc = parseFloat($('discInput')?.value) || 0;
+    let discAmt = 0;
+    let discPct = 0;
+    if (discType === 'pct') {
+      discPct = Math.min(100, Math.max(0, rawDisc));
+      discAmt = subtotal * (discPct / 100);
+    } else {
+      discAmt = Math.min(subtotal, Math.max(0, rawDisc));
+      discPct = subtotal > 0 ? (discAmt / subtotal) * 100 : 0;
+    }
+    const net = Math.max(0, subtotal - discAmt);
+    const profit = net - totalCost;
+    return { subtotal, totalCost, discAmt, discPct, net, profit };
+  }
+
+  function updateBottomBillBar() {
+    const count = cart.length;
+    $('topCartCount').textContent = count;
+    const { net } = calcCartMetrics();
+    const wrap = $('floatingBillWrap');
+    if (count > 0 && activeTab === 'pos') {
+      wrap.classList.remove('hidden');
+      $('fbCount').textContent = state.lang === 'si' ? `අයිතම ${count} ක් බිලේ ඇත` : `${count} item(s) in bill`;
+      $('fbTotal').textContent = fmt(net);
+    } else {
+      wrap.classList.add('hidden');
+    }
+  }
+
+  // Cart Modal & Checkout
+  window.openCartModal = function() {
+    renderCartModal();
+    openModal('cartModal');
+  };
+
+  function renderCartModal() {
+    if (!cart.length) {
+      $('cartItemsList').innerHTML = `<div style="text-align:center;padding:28px 10px;color:var(--muted);">බිල හිස්! බඩු කාඩ් මත tap කර හෝ Scan කර බඩු එකතු කරන්න.</div>`;
+      $('checkoutControls').classList.add('hidden');
+      return;
+    }
+    $('checkoutControls').classList.remove('hidden');
+    $('cartItemsList').innerHTML = cart.map((c, idx) => `
+      <div class="cart-item">
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:700;font-size:14px;">${esc(c.name)}</div>
+          <div style="font-size:12px;color:var(--muted);">${fmt(c.price)} × ${c.qty} ${esc(c.unit)} = <b style="color:var(--primary);">${fmt(c.price*c.qty)}</b></div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeCartQty(${idx}, -1)">−</button>
+          <span style="min-width:28px;text-align:center;font-weight:700;font-size:13px;">${c.qty}</span>
+          <button class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+          <button class="qty-btn" style="color:var(--danger);" onclick="removeCartItem(${idx})">✕</button>
+        </div>
+      </div>
+    `).join('');
+    renderDiscChips();
+    populateCreditSelect();
+    updateCheckoutTotals();
+  }
+
+  window.changeCartQty = function(idx, delta) {
+    const item = cart[idx];
+    if (!item) return;
+    const step = item.unit === 'kg' ? 0.25 : 1;
+    item.qty = Math.round((item.qty + delta * step) * 1000) / 1000;
+    if (item.qty <= 0) cart.splice(idx, 1);
+    updateBottomBillBar();
+    renderPosProducts();
+    renderCartModal();
+  };
+
+  window.removeCartItem = function(idx) {
+    cart.splice(idx, 1);
+    updateBottomBillBar();
+    renderPosProducts();
+    renderCartModal();
+  };
+
+  window.clearCart = function() {
+    if (!cart.length) return;
+    cart = [];
+    $('discInput').value = '';
+    $('cashTendered').value = '';
+    updateBottomBillBar();
+    renderPosProducts();
+    renderCartModal();
+  };
+
+  window.holdCurrentBill = function() {
+    if (!cart.length) return showToast('බිලේ බඩු නැත');
+    heldBill = JSON.parse(JSON.stringify(cart));
+    cart = [];
+    closeModal('cartModal');
+    updateBottomBillBar();
+    renderPosProducts();
+    showToast('⏸ බිල Hold කළා');
+  };
+
+  window.recallHeldBill = function() {
+    if (!heldBill) return;
+    cart = heldBill;
+    heldBill = null;
+    updateBottomBillBar();
+    renderPosProducts();
+    openCartModal();
+  };
+
+  window.setQuickDisc = function(v) {
+    $('discInput').value = v;
+    updateCheckoutTotals();
+  };
+
+  window.setDiscType = function(t) {
+    discType = t;
+    $('discTypePct').classList.toggle('active', t === 'pct');
+    $('discTypeRs').classList.toggle('active', t === 'rs');
+    $('discInput').value = '';
+    renderDiscChips();
+    updateCheckoutTotals();
+  };
+
+  function renderDiscChips() {
+    const vals = discType === 'pct' ? [2, 5, 10, 15, 20] : [50, 100, 200, 500];
+    $('discQuickChips').innerHTML = vals.map(v =>
+      `<button class="quick-chip" onclick="setQuickDisc(${v})">${discType==='pct'? v+'%' : 'Rs.'+v}</button>`
+    ).join('') + `<button class="quick-chip" onclick="setQuickDisc('')">0</button>`;
+  }
+
+  window.updateCheckoutTotals = function() {
+    const m = calcCartMetrics();
+    $('chkSub').textContent = fmt(m.subtotal);
+    $('chkDisc').textContent = m.discAmt > 0 ? `- ${fmt(m.discAmt)} (${m.discPct.toFixed(1)}%)` : '- Rs. 0.00';
+    $('chkProfit').textContent = fmt(m.profit);
+    $('chkProfit').style.color = m.profit >= 0 ? 'var(--primary)' : 'var(--danger)';
+    $('chkNet').textContent = fmt(m.net);
+    updateChangeDisplay();
+    updateBottomBillBar();
+  };
+
+  window.setPayMethod = function(pm) {
+    payMethod = pm;
+    document.querySelectorAll('.pay-tab').forEach(b => b.classList.toggle('active', b.dataset.pm === pm));
+    $('cashPayBox').classList.toggle('hidden', pm !== 'cash');
+    $('creditPayBox').classList.toggle('hidden', pm !== 'credit');
+  };
+
+  window.setExactCash = function() {
+    $('cashTendered').value = calcCartMetrics().net.toFixed(2);
+    updateChangeDisplay();
+  };
+  window.setCashVal = function(v) {
+    $('cashTendered').value = v;
+    updateChangeDisplay();
+  };
+  window.updateChangeDisplay = function() {
+    const net = calcCartMetrics().net;
+    const paid = parseFloat($('cashTendered').value) || 0;
+    const ch = paid - net;
+    $('chkChange').textContent = paid > 0 ? fmt(Math.max(0, ch)) : 'Rs. 0.00';
+    $('chkChange').style.color = ch < 0 && paid > 0 ? 'var(--danger)' : 'var(--primary)';
+  };
+
+  function populateCreditSelect() {
+    const sel = $('chkCreditCust');
+    if (!state.customers.length) {
+      sel.innerHTML = `<option value="">-- පාරිභෝගිකයන් නැත --</option>`;
+    } else {
+      sel.innerHTML = state.customers.map(c => `<option value="${c.id}">${esc(c.name)} (${fmt(c.balance)})</option>`).join('');
+    }
+  }
+
+  window.completeSale = function() {
+    if (!cart.length) return showToast('බිලේ බඩු නැත');
+    const m = calcCartMetrics();
+    let paid = m.net;
+    let change = 0;
+    let custName = '';
+    let custId = null;
+
+    if (payMethod === 'cash') {
+      const t = parseFloat($('cashTendered').value);
+      if (!isNaN(t) && t > 0) {
+        if (t < m.net - 0.01) return showToast('දුන් මුදල ප්‍රමාණවත් නැත!');
+        paid = t;
+        change = t - m.net;
+      }
+    } else if (payMethod === 'credit') {
+      custId = $('chkCreditCust').value;
+      if (!custId) return showToast('ණය පාරිභෝගිකයෙකු තෝරන්න හෝ අලුතින් දාන්න');
+      const cust = state.customers.find(c => c.id === custId);
+      if (!cust) return;
+      custName = cust.name;
+      paid = 0;
+      cust.balance = Math.round((cust.balance + m.net) * 100) / 100;
+      cust.txs.unshift({
+        id: uid('tx'),
+        type: 'credit',
+        amount: m.net,
+        note: `බිල #${state.billSeq}`,
+        date: new Date().toISOString()
+      });
+    }
+
+    // Deduct stock
+    cart.forEach(ci => {
+      if (ci.prodId) {
+        const p = state.products.find(x => x.id === ci.prodId);
+        if (p) p.stock = Math.max(0, Math.round(((Number(p.stock)||0) - ci.qty) * 1000) / 1000);
+      }
+    });
+
+    const bill = {
+      id: uid('sale'),
+      billNo: 'INV-' + state.billSeq++,
+      date: new Date().toISOString(),
+      items: JSON.parse(JSON.stringify(cart)),
+      subtotal: m.subtotal,
+      totalCost: m.totalCost,
+      discType,
+      discPct: m.discPct,
+      discAmt: m.discAmt,
+      net: m.net,
+      profit: m.profit,
+      payMethod,
+      paid,
+      change,
+      custId,
+      custName
+    };
+    state.sales.unshift(bill);
+    saveStore();
+
+    cart = [];
+    $('discInput').value = '';
+    $('cashTendered').value = '';
+    closeModal('cartModal');
+    updateBottomBillBar();
+    renderPosProducts();
+    beep(1300, 0.12);
+    openReceipt(bill);
+  };
+
+  // Receipt View, PNG Export, WhatsApp, Copy
+  window.openReceipt = function(bill) {
+    currentReceipt = bill;
+    const s = state.settings;
+    const dStr = new Date(bill.date).toLocaleString('en-LK', { dateStyle:'medium', timeStyle:'short' });
+    const pmLbl = bill.payMethod === 'cash' ? 'මුදල් (Cash)' : bill.payMethod === 'card' ? 'කාඩ් (Card)' : `ණයට (${bill.custName})`;
+    $('receiptPrintArea').innerHTML = `
+      <div class="rc-center">
+        <div class="rc-bold" style="font-size:16px;">${esc(s.shopName)}</div>
+        <div style="font-size:13px;">${esc(s.shopSub)}</div>
+        <div style="font-size:11px;color:#4b5563;">${esc(s.address)} | ${esc(s.phone)}</div>
+      </div>
+      <hr class="rc-hr">
+      <div class="rc-row"><span>Bill: ${esc(bill.billNo)}</span><span>${esc(dStr)}</span></div>
+      <div class="rc-row"><span>ගෙවීම: ${esc(pmLbl)}</span></div>
+      <hr class="rc-hr">
+      ${bill.items.map(i => `
+        <div style="margin-bottom:4px;">
+          <div class="rc-bold">${esc(i.name)}</div>
+          <div class="rc-row" style="font-size:11.5px;color:#374151;">
+            <span>${i.qty} ${esc(i.unit)} × ${fmtShort(i.price)}</span>
+            <span class="rc-bold" style="color:#111827;">${fmtShort(i.price * i.qty)}</span>
+          </div>
+        </div>
+      `).join('')}
+      <hr class="rc-hr">
+      <div class="rc-row"><span>එකතුව (Subtotal)</span><span>${fmt(bill.subtotal)}</span></div>
+      ${bill.discAmt > 0 ? `<div class="rc-row"><span>වට්ටම (${bill.discPct.toFixed(1)}%)</span><span>- ${fmt(bill.discAmt)}</span></div>` : ''}
+      <div class="rc-row rc-bold" style="font-size:15px;margin-top:4px;"><span>මුළු මුදල (TOTAL)</span><span>${fmt(bill.net)}</span></div>
+      ${bill.payMethod === 'cash' ? `
+        <div class="rc-row" style="margin-top:3px;"><span>දුන් මුදල</span><span>${fmt(bill.paid)}</span></div>
+        <div class="rc-row rc-bold"><span>ඉතිරි (Change)</span><span>${fmt(bill.change)}</span></div>
+      ` : ''}
+      <hr class="rc-hr">
+      <div class="rc-center" style="font-size:11.5px;color:#4b5563;">${esc(s.footer)}</div>
+    `;
+    openModal('receiptModal');
+  };
+
+  function getReceiptPlainText(b) {
+    const s = state.settings;
+    const dStr = new Date(b.date).toLocaleString('en-LK', { dateStyle:'medium', timeStyle:'short' });
+    let txt = `*${s.shopName} (${s.shopSub})*\n${s.address} | ${s.phone}\n`;
+    txt += `------------------------\n`;
+    txt += `Bill: ${b.billNo}\nDate: ${dStr}\n`;
+    txt += `------------------------\n`;
+    b.items.forEach(i => {
+      txt += `${i.name}\n  ${i.qty} ${i.unit} x ${fmtShort(i.price)} = Rs. ${fmtShort(i.price*i.qty)}\n`;
+    });
+    txt += `------------------------\n`;
+    txt += `Subtotal: ${fmt(b.subtotal)}\n`;
+    if (b.discAmt > 0) txt += `Discount (${b.discPct.toFixed(1)}%): -${fmt(b.discAmt)}\n`;
+    txt += `*TOTAL: ${fmt(b.net)}*\n`;
+    if (b.payMethod === 'cash') txt += `Paid: ${fmt(b.paid)} | Change: ${fmt(b.change)}\n`;
+    else if (b.payMethod === 'credit') txt += `Payment: Credit (${b.custName})\n`;
+    txt += `------------------------\n${s.footer}`;
+    return txt;
+  }
+
+  window.shareReceiptWhatsApp = function() {
+    if (!currentReceipt) return;
+    const url = 'https://wa.me/?text=' + encodeURIComponent(getReceiptPlainText(currentReceipt));
+    window.open(url, '_blank');
+  };
+
+  window.copyReceiptText = function() {
+    if (!currentReceipt) return;
+    navigator.clipboard?.writeText(getReceiptPlainText(currentReceipt))
+      .then(() => showToast('📋 බිල Copy වුණා!'))
+      .catch(() => showToast('Copy කිරීමට නොහැකි විය'));
+  };
+
+  window.downloadReceiptPNG = function() {
+    if (!currentReceipt) return;
+    const b = currentReceipt, s = state.settings;
+    const W = 540;
+    const H = 310 + b.items.length * 48 + (b.discAmt > 0 ? 28 : 0);
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#111827';
+    let y = 38;
+    const center = (text, font, color='#111827') => {
+      ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center';
+      ctx.fillText(text, W/2, y);
+    };
+    const row = (l, r, bold=false, size=18) => {
+      ctx.font = (bold?'bold ':'') + size + 'px sans-serif';
+      ctx.fillStyle = '#111827';
+      ctx.textAlign = 'left'; ctx.fillText(l, 24, y);
+      ctx.textAlign = 'right'; ctx.fillText(r, W-24, y);
+    };
+    const hr = () => {
+      ctx.strokeStyle = '#9ca3af'; ctx.setLineDash([6,4]);
+      ctx.beginPath(); ctx.moveTo(24, y); ctx.lineTo(W-24, y); ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    center(s.shopName, 'bold 26px sans-serif'); y += 26;
+    center(s.shopSub, 'bold 18px sans-serif', '#059669'); y += 22;
+    center(`${s.address} | ${s.phone}`, '14px sans-serif', '#4b5563'); y += 18;
+    hr(); y += 24;
+    row('Bill: ' + b.billNo, new Date(b.date).toLocaleDateString('en-LK'), false, 15); y += 22;
+    hr(); y += 26;
+    b.items.forEach(i => {
+      ctx.font = 'bold 17px sans-serif'; ctx.fillStyle = '#111827'; ctx.textAlign = 'left';
+      ctx.fillText(i.name, 24, y); y += 21;
+      row(`  ${i.qty} ${i.unit} x ${fmtShort(i.price)}`, fmtShort(i.price*i.qty), false, 15); y += 26;
+    });
+    hr(); y += 26;
+    row('Subtotal', fmt(b.subtotal), false, 17); y += 24;
+    if (b.discAmt > 0) { row(`Discount (${b.discPct.toFixed(1)}%)`, '- ' + fmt(b.discAmt), false, 17); y += 24; }
+    row('TOTAL', fmt(b.net), true, 22); y += 28;
+    if (b.payMethod === 'cash') {
+      row('Paid', fmt(b.paid), false, 16); y += 22;
+      row('Change', fmt(b.change), true, 16); y += 24;
+    }
+    hr(); y += 26;
+    center(s.footer, '15px sans-serif', '#4b5563');
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/png');
+    a.download = `${b.billNo}_Induwara_Stores.png`;
+    a.click();
+    showToast('🖼️ බිල PNG ලෙස Save වුණා!');
+  };
+
+  // ========================================================
+  // COMPACT INLINE BARCODE SCANNER (Triple-Engine: Native + ZXing + Pure-JS EAN-13)
+  // ========================================================
+  let scannerRunning = false;
+  let scanTarget = 'pos'; // 'pos' or 'prodModal'
+  let mediaStream = null;
+  let facingMode = 'environment';
+  let torchOn = false;
+  let scanLoopTimer = null;
+  let lastScannedCode = '';
+  let lastScannedAt = 0;
+  let zxingReader = null;
+  const scanCanvas = document.createElement('canvas');
+  const scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
+
+  window.toggleScanner = function(target='pos') {
+    if (scannerRunning && scanTarget === target) { stopScanner(); return; }
+    scanTarget = target;
+    startScanner();
+  };
+
+  window.scanIntoProductModal = function() {
+    closeModal('prodModal');
+    switchTab('pos');
+    scanTarget = 'prodModal';
+    startScanner();
+  };
+
+  async function startScanner() {
+    toggleQuickAdd(true); // collapse quick add so products stay visible
+    $('scannerStrip').classList.remove('hidden');
+    $('btnScanToggle').classList.add('active');
+    $('btnScanToggle').textContent = '✕ Close';
+    $('scanStatus').textContent = '📷 Camera අරඹමින්...';
+    scannerRunning = true;
+
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('HTTPS අවශ්‍යයි (Netlify)');
+      }
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: facingMode },
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
+        audio: false
+      });
+      const v = $('scanVideo');
+      v.srcObject = mediaStream;
+      v.setAttribute('playsinline', 'true');
+      v.setAttribute('webkit-playsinline', 'true');
+      await v.play();
+      $('scanStatus').textContent = '🟢 Barcode රතු ඉරට අල්ලන්න';
+      startDecodeLoop();
+    } catch(err) {
+      $('scanStatus').textContent = '⚠️ Camera අවහිරයි — ෆොටෝ Scan / අංකය භාවිතා කරන්න';
+    }
+  }
+
+  window.stopScanner = function() {
+    scannerRunning = false;
+    clearTimeout(scanLoopTimer);
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t => t.stop());
+      mediaStream = null;
+    }
+    const v = $('scanVideo');
+    if (v) v.srcObject = null;
+    torchOn = false;
+    $('scannerStrip').classList.add('hidden');
+    $('btnScanToggle').classList.remove('active');
+    $('btnScanToggle').textContent = '📷 Scan';
+  };
+
+  window.switchCamera = function() {
+    facingMode = facingMode === 'environment' ? 'user' : 'environment';
+    if (scannerRunning) {
+      if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+      startScanner();
+    }
+  };
+
+  window.toggleTorch = async function() {
+    if (!mediaStream) return;
+    const track = mediaStream.getVideoTracks()[0];
+    if (!track || !track.getCapabilities) return showToast('Flash සහය නැත');
+    const caps = track.getCapabilities();
+    if (!caps.torch) return showToast('මෙම Camera වේ Flash නැත');
+    torchOn = !torchOn;
+    try { await track.applyConstraints({ advanced: [{ torch: torchOn }] }); } catch(e) {}
+  };
+
+  function getZXingReader() {
+    if (zxingReader) return zxingReader;
+    if (window.ZXing && window.ZXing.MultiFormatReader) {
+      const hints = new Map();
+      const formats = [
+        window.ZXing.BarcodeFormat.EAN_13,
+        window.ZXing.BarcodeFormat.EAN_8,
+        window.ZXing.BarcodeFormat.UPC_A,
+        window.ZXing.BarcodeFormat.UPC_E,
+        window.ZXing.BarcodeFormat.CODE_128,
+        window.ZXing.BarcodeFormat.CODE_39,
+        window.ZXing.BarcodeFormat.QR_CODE
+      ];
+      hints.set(window.ZXing.DecodeHintType.POSSIBLE_FORMATS, formats);
+      hints.set(window.ZXing.DecodeHintType.TRY_HARDER, true);
+      zxingReader = new window.ZXing.MultiFormatReader();
+      zxingReader.setHints(hints);
+    }
+    return zxingReader;
+  }
+
+  let nativeDetector = null;
+  if ('BarcodeDetector' in window) {
+    try {
+      nativeDetector = new window.BarcodeDetector({
+        formats: ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']
+      });
+    } catch(e) {}
+  }
+
+  async function decodeFromCanvas(canvas) {
+    // Engine 1: Native BarcodeDetector
+    if (nativeDetector) {
+      try {
+        const res = await nativeDetector.detect(canvas);
+        if (res && res.length && res[0].rawValue) return res[0].rawValue;
+      } catch(e) {}
+    }
+    // Engine 2: ZXing MultiFormatReader (works great on iOS Safari!)
+    const reader = getZXingReader();
+    if (reader && window.ZXing) {
+      try {
+        const imgData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+        const lum = new Uint8ClampedArray(canvas.width * canvas.height);
+        const d = imgData.data;
+        for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+          lum[j] = (d[i] * 77 + d[i+1] * 150 + d[i+2] * 29) >> 8;
+        }
+        const source = new window.ZXing.RGBLuminanceSource(lum, canvas.width, canvas.height);
+        const bitmap = new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(source));
+        const result = reader.decode(bitmap);
+        if (result && result.getText) return result.getText();
+      } catch(e) {}
+    }
+    // Engine 3: Offline Pure-JS EAN-13 Fallback
+    return decodeEAN13PureJS(canvas);
+  }
+
+  function startDecodeLoop() {
+    if (!scannerRunning) return;
+    const v = $('scanVideo');
+    if (v.readyState >= 2 && v.videoWidth > 0) {
+      // Crop center horizontal strip matching laser frame for fast, accurate decode
+      const vw = v.videoWidth, vh = v.videoHeight;
+      const cw = Math.min(vw, 720);
+      const ch = Math.floor(cw * (vh / vw));
+      scanCanvas.width = cw;
+      scanCanvas.height = ch;
+      scanCtx.drawImage(v, 0, 0, cw, ch);
+      decodeFromCanvas(scanCanvas).then(code => {
+        if (code && scannerRunning) onBarcodeDetected(code);
+        if (scannerRunning) scanLoopTimer = setTimeout(startDecodeLoop, 220);
+      }).catch(() => {
+        if (scannerRunning) scanLoopTimer = setTimeout(startDecodeLoop, 300);
+      });
+    } else {
+      scanLoopTimer = setTimeout(startDecodeLoop, 250);
+    }
+  }
+
+  // Offline Pure-JS EAN-13 1D Barcode Decoder
+  const EAN_L = {'0001101':0,'0011001':1,'0010011':2,'0111101':3,'0100011':4,'0110001':5,'0101111':6,'0111011':7,'0110111':8,'0001011':9};
+  const EAN_G = {'0100111':0,'0110011':1,'0011011':2,'0100001':3,'0011101':4,'0111001':5,'0000101':6,'0010001':7,'0001001':8,'0010111':9};
+  const EAN_R = {'1110010':0,'1100110':1,'1101100':2,'1000010':3,'1011100':4,'1001110':5,'1010000':6,'1000100':7,'1001000':8,'1110100':9};
+  const EAN_FIRST = {'LLLLLL':0,'LLGLGG':1,'LLGGLG':2,'LLGGGL':3,'LGLLGG':4,'LGGLLG':5,'LGGGLL':6,'LGLGLG':7,'LGLGGL':8,'LGGLGL':9};
+  function decodeEAN13PureJS(canvas) {
+    try {
+      const w = canvas.width, h = canvas.height;
+      const ctx = canvas.getContext('2d');
+      const rows = [Math.floor(h*0.5), Math.floor(h*0.42), Math.floor(h*0.58)];
+      for (const y of rows) {
+        const line = ctx.getImageData(0, y, w, 1).data;
+        const gray = new Uint8Array(w);
+        let min=255, max=0;
+        for (let x=0; x<w; x++) {
+          const g = (line[x*4]*77 + line[x*4+1]*150 + line[x*4+2]*29) >> 8;
+          gray[x] = g; if (g<min) min=g; if (g>max) max=g;
+        }
+        if (max - min < 45) continue;
+        const thr = (min + max) / 2;
+        const runs = [];
+        let cur = gray[0] < thr ? 1 : 0, len = 1;
+        for (let x=1; x<w; x++) {
+          const b = gray[x] < thr ? 1 : 0;
+          if (b === cur) len++; else { runs.push([cur, len]); cur = b; len = 1; }
+        }
+        runs.push([cur, len]);
+        for (let i=0; i < runs.length - 58; i++) {
+          if (runs[i][0] !== 1) continue;
+          const u = (runs[i][1] + runs[i+1][1] + runs[i+2][1]) / 3;
+          if (u < 1.1 || Math.abs(runs[i][1]-u)>u*0.6 || Math.abs(runs[i+1][1]-u)>u*0.6 || Math.abs(runs[i+2][1]-u)>u*0.6) continue;
+          let bits = '';
+          for (let k=i; k<i+59; k++) {
+            const cnt = Math.max(1, Math.min(4, Math.round(runs[k][1] / u)));
+            bits += (runs[k][0] ? '1' : '0').repeat(cnt);
+          }
+          if (bits.length !== 95 || !bits.startsWith('101') || !bits.endsWith('101') || bits.slice(45,50) !== '01010') continue;
+          let par = '', digs = [];
+          let ok = true;
+          for (let d=0; d<6; d++) {
+            const seg = bits.slice(3 + d*7, 10 + d*7);
+            if (seg in EAN_L) { par += 'L'; digs.push(EAN_L[seg]); }
+            else if (seg in EAN_G) { par += 'G'; digs.push(EAN_G[seg]); }
+            else { ok = false; break; }
+          }
+          if (!ok || !(par in EAN_FIRST)) continue;
+          const res = [EAN_FIRST[par], ...digs];
+          for (let d=0; d<6; d++) {
+            const seg = bits.slice(50 + d*7, 57 + d*7);
+            if (seg in EAN_R) res.push(EAN_R[seg]); else { ok = false; break; }
+          }
+          if (!ok) continue;
+          let sum = 0;
+          for (let d=0; d<12; d++) sum += res[d] * (d % 2 === 0 ? 1 : 3);
+          if ((10 - (sum % 10)) % 10 === res[12]) return res.join('');
+        }
+      }
+    } catch(e) {}
+    return null;
+  }
+
+  window.triggerPhotoScan = function() { $('photoScanInput').click(); };
+  window.handlePhotoScan = function(ev) {
+    const file = ev.target.files?.[0];
+    ev.target.value = '';
+    if (!file) return;
+    $('scanStatus').textContent = '🔍 ෆොටෝ එක කියවමින්...';
+    const img = new Image();
+    img.onload = async () => {
+      const maxW = 1000;
+      const scale = Math.min(1, maxW / img.width);
+      scanCanvas.width = Math.floor(img.width * scale);
+      scanCanvas.height = Math.floor(img.height * scale);
+      scanCtx.drawImage(img, 0, 0, scanCanvas.width, scanCanvas.height);
+      const code = await decodeFromCanvas(scanCanvas);
+      if (code) {
+        onBarcodeDetected(code);
+      } else {
+        $('scanStatus').textContent = '❌ ෆොටෝවේ Barcode හමු නොවීය';
+        showToast('Barcode පැහැදිලිව නොපෙනුණි — නැවත උත්සාහ කරන්න');
+      }
+    };
+    img.src = URL.createObjectURL(file);
+  };
+
+  window.submitManualBarcode = function() {
+    const code = $('manualBarcodeInput').value.trim();
+    if (!code) return;
+    $('manualBarcodeInput').value = '';
+    onBarcodeDetected(code);
+  };
+
+  // USB / Bluetooth Hardware Barcode Scanner Support
+  let hwBuf = '', hwLast = 0;
+  document.addEventListener('keydown', e => {
+    if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+    const now = Date.now();
+    if (now - hwLast > 90) hwBuf = '';
+    hwLast = now;
+    if (e.key === 'Enter' && hwBuf.length >= 5) {
+      onBarcodeDetected(hwBuf);
+      hwBuf = '';
+    } else if (e.key.length === 1) {
+      hwBuf += e.key;
+    }
+  });
+
+  window.onBarcodeDetected = function(raw) {
+    const code = String(raw || '').trim();
+    if (!code) return;
+    const now = Date.now();
+    if (code === lastScannedCode && now - lastScannedAt < 1800) return;
+    lastScannedCode = code;
+    lastScannedAt = now;
+    beep(1250, 0.09);
+
+    if (scanTarget === 'prodModal') {
+      stopScanner();
+      $('pmBarcode').value = code;
+      openModal('prodModal');
+      showToast('📷 Barcode: ' + code);
+      return;
+    }
+
+    const found = state.products.find(p => (p.barcode || '').trim() === code);
+    if (found) {
+      $('scanStatus').textContent = '✅ ' + found.name;
+      if (found.unit === 'kg') tapProduct(found.id);
+      else addToCart(found, 1);
+    } else {
+      $('scanStatus').textContent = '🆕 නව Barcode: ' + code;
+      openProductModal(null, code, true);
+    }
+  };
+
+  // ========================================================
+  // INVENTORY & PRICES (With Cost, Selling, Live Profit & Delete)
+  // ========================================================
+  window.toggleLowStockFilter = function() {
+    lowStockOnly = !lowStockOnly;
+    $('btnLowFilter').classList.toggle('btn-danger', lowStockOnly);
+    renderInventory();
+  };
+
+  window.toggleInvSelectMode = function() {
+    invSelectMode = !invSelectMode;
+    selectedInvIds.clear();
+    $('btnMultiSelect').classList.toggle('btn-warn', invSelectMode);
+    $('btnDelSelected').classList.toggle('hidden', !invSelectMode);
+    $('selCount').textContent = '0';
+    renderInventory();
+  };
+
+  window.toggleInvSelectItem = function(id) {
+    if (selectedInvIds.has(id)) selectedInvIds.delete(id);
+    else selectedInvIds.add(id);
+    $('selCount').textContent = selectedInvIds.size;
+    renderInventory();
+  };
+
+  window.deleteSelectedProducts = function() {
+    if (!selectedInvIds.size) return showToast('මකන්න බඩු තෝරන්න');
+    if (!confirm(`තෝරාගත් බඩු ${selectedInvIds.size} මකා දමන්නද?`)) return;
+    state.products = state.products.filter(p => !selectedInvIds.has(p.id));
+    saveStore();
+    toggleInvSelectMode();
+    renderPosProducts();
+    showToast('🗑️ තෝරාගත් බඩු මකා දැම්මා');
+  };
+
+  window.clearAllProducts = function() {
+    if (!state.products.length) return showToast('බඩු ලැයිස්තුව දැනටමත් හිස්');
+    if (!confirm('සියලුම බඩු ලැයිස්තුව සම්පූර්ණයෙන්ම මකා දමන්නද?')) return;
+    state.products = [];
+    saveStore();
+    renderInventory();
+    renderPosProducts();
+    showToast('🗑️ සියලුම බඩු මකා දැම්මා');
+  };
+
+  window.renderInventory = function() {
+    const q = ($('invSearch').value || '').trim().toLowerCase();
+    const list = state.products.filter(p => {
+      if (lowStockOnly && Number(p.stock) > 5) return false;
+      return !q || p.name.toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q);
+    });
+    if (!list.length) {
+      $('invList').innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:26px;">බඩු කිසිවක් නැත. "+ අලුත් බඩුවක්" ඔබා එකතු කරන්න.</div>`;
+      return;
+    }
+    $('invList').innerHTML = list.map(p => {
+      const cost = Number(p.cost) || 0;
+      const price = Number(p.price) || 0;
+      const prof = price - cost;
+      const pct = price > 0 ? (prof / price) * 100 : 0;
+      const sel = selectedInvIds.has(p.id);
+      return `<div class="inv-card ${sel?'selected':''}">
+        <div class="inv-top">
+          <div style="display:flex;gap:9px;align-items:flex-start;min-width:0;flex:1;">
+            ${invSelectMode ? `<input type="checkbox" ${sel?'checked':''} onchange="toggleInvSelectItem('${p.id}')" style="width:20px;height:20px;margin-top:2px;accent-color:var(--danger);">` : ''}
+            <div style="min-width:0;">
+              <div class="inv-title">${esc(p.name)}</div>
+              <div class="inv-meta">${esc(p.cat)} • ${esc(p.unit)} ${p.barcode ? '• ▮ '+esc(p.barcode) : ''}</div>
+              <div class="profit-badge ${prof < 0 ? 'loss' : ''}" id="prof_${p.id}">
+                ලාභය: ${fmt(prof)} (${pct.toFixed(1)}%)
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn-icon" onclick="openProductModal('${p.id}')">✏️</button>
+            <button class="btn-icon" style="color:var(--danger);" onclick="deleteProduct('${p.id}')">🗑️</button>
+          </div>
+        </div>
+        <div class="inv-inputs">
+          <div class="mini-field">
+            <label>ගත්ත මිල (Cost)</label>
+            <input type="number" value="${cost}" step="any" onchange="inlineUpdateProd('${p.id}','cost',this.value)">
+          </div>
+          <div class="mini-field">
+            <label>විකුණන මිල (Sell)</label>
+            <input type="number" value="${price}" step="any" style="border-color:var(--primary);" onchange="inlineUpdateProd('${p.id}','price',this.value)">
+          </div>
+          <div class="mini-field">
+            <label>තොගය (Stock)</label>
+            <input type="number" value="${p.stock}" step="any" onchange="inlineUpdateProd('${p.id}','stock',this.value)">
+          </div>
+        </div>
+        <div class="inv-actions">
+          <button class="btn-secondary btn-sm" onclick="addStockQuick('${p.id}', 10)">+10 Stock</button>
+          <button class="btn-secondary btn-sm" onclick="addStockQuick('${p.id}', 50)">+50 Stock</button>
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  window.inlineUpdateProd = function(id, field, val) {
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    p[field] = Math.max(0, parseFloat(val) || 0);
+    saveStore();
+    const prof = p.price - p.cost;
+    const pct = p.price > 0 ? (prof / p.price) * 100 : 0;
+    const badge = $('prof_' + id);
+    if (badge) {
+      badge.textContent = `ලාභය: ${fmt(prof)} (${pct.toFixed(1)}%)`;
+      badge.classList.toggle('loss', prof < 0);
+    }
+    renderPosProducts();
+    showToast('💾 Save වුණා');
+  };
+
+  window.addStockQuick = function(id, delta) {
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    p.stock = Math.round(((Number(p.stock)||0) + delta) * 1000) / 1000;
+    saveStore();
+    renderInventory();
+    renderPosProducts();
+    showToast(`+${delta} Stock එකතු කළා`);
+  };
+
+  window.deleteProduct = function(id) {
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    if (!confirm(`"${p.name}" මකා දමන්නද?`)) return;
+    state.products = state.products.filter(x => x.id !== id);
+    saveStore();
+    renderInventory();
+    renderPosProducts();
+    showToast('🗑️ බඩුව මකා දැම්මා');
+  };
+
+  window.openProductModal = function(id=null, prefillBarcode='', autoAddCart=false) {
+    const p = id ? state.products.find(x => x.id === id) : null;
+    $('pmId').value = p ? p.id : '';
+    $('pmAutoAddCart').value = autoAddCart ? '1' : '0';
+    $('pmTitle').textContent = p ? '✏️ බඩුව සංස්කරණය' : (autoAddCart ? '🆕 නව Barcode බඩුවක්' : '+ අලුත් බඩුවක්');
+    $('pmName').value = p ? p.name : '';
+    $('pmCost').value = p ? p.cost : '';
+    $('pmPrice').value = p ? p.price : '';
+    $('pmCat').value = p ? p.cat : 'සහල්/ධාන්‍ය';
+    $('pmUnit').value = p ? p.unit : 'pcs';
+    $('pmStock').value = p ? p.stock : 20;
+    $('pmBarcode').value = p ? (p.barcode || '') : prefillBarcode;
+    $('pmSaveBtn').textContent = autoAddCart ? '✅ Save කරලා බිලටත් දාන්න' : '💾 Save කරන්න';
+    updatePmProfit();
+    openModal('prodModal');
+  };
+
+  window.updatePmProfit = function() {
+    const c = parseFloat($('pmCost').value) || 0;
+    const s = parseFloat($('pmPrice').value) || 0;
+    const pr = s - c;
+    const pct = s > 0 ? (pr / s) * 100 : 0;
+    const el = $('pmProfitPreview');
+    el.textContent = `ලාභය: ${fmt(pr)} (${pct.toFixed(1)}%)`;
+    el.classList.toggle('loss', pr < 0);
+  };
+
+  window.saveProductModal = function() {
+    const id = $('pmId').value;
+    const name = $('pmName').value.trim();
+    const cost = parseFloat($('pmCost').value) || 0;
+    const price = parseFloat($('pmPrice').value);
+    const cat = $('pmCat').value;
+    const unit = $('pmUnit').value;
+    const stock = parseFloat($('pmStock').value) || 0;
+    const barcode = $('pmBarcode').value.trim();
+    if (!name) return showToast('බඩුවේ නම දමන්න');
+    if (isNaN(price) || price <= 0) return showToast('විකුණන මිල දමන්න');
+
+    let saved;
+    if (id) {
+      saved = state.products.find(x => x.id === id);
+      Object.assign(saved, { name, cost, price, cat, unit, stock, barcode });
+    } else {
+      saved = { id: uid('p'), name, cost, price, cat, unit, stock, barcode };
+      state.products.unshift(saved);
+    }
+    saveStore();
+    const shouldAdd = $('pmAutoAddCart').value === '1';
+    closeModal('prodModal');
+    renderInventory();
+    renderPosProducts();
+    if (shouldAdd) addToCart(saved, 1);
+    else showToast('✅ Save වුණා!');
+  };
+
+  window.openBulkModal = function() {
+    $('bulkText').value = '';
+    openModal('bulkModal');
+  };
+
+  window.processBulkAdd = function() {
+    const lines = $('bulkText').value.split('\n').map(l => l.trim()).filter(Boolean);
+    let added = 0;
+    lines.forEach(line => {
+      const parts = line.split(/\s*[-–=,]\s*/);
+      if (parts.length >= 3) {
+        const name = parts[0].trim();
+        const cost = parseFloat(parts[1]) || 0;
+        const price = parseFloat(parts[2]) || 0;
+        if (name && price > 0) {
+          state.products.unshift({ id: uid('p'), name, cat:'වෙනත්', unit: name.toLowerCase().includes('kg')?'kg':'pcs', cost, price, stock:20, barcode:'' });
+          added++;
+        }
+      } else if (parts.length === 2) {
+        const name = parts[0].trim();
+        const price = parseFloat(parts[1]) || 0;
+        if (name && price > 0) {
+          state.products.unshift({ id: uid('p'), name, cat:'වෙනත්', unit: name.toLowerCase().includes('kg')?'kg':'pcs', cost: Math.round(price*0.85), price, stock:20, barcode:'' });
+          added++;
+        }
+      }
+    });
+    if (!added) return showToast('නිවැරදි ආකෘතියෙන් බඩු ටයිප් කරන්න');
+    saveStore();
+    closeModal('bulkModal');
+    renderInventory();
+    renderPosProducts();
+    showToast(`✅ බඩු ${added} ක් එකතු කළා!`);
+  };
+
+  // ========================================================
+  // CREDIT BOOK (With Advance, Individual Tx Delete, Customer Edit/Delete)
+  // ========================================================
+  window.renderCreditBook = function() {
+    const totalDue = state.customers.reduce((s, c) => s + Math.max(0, c.balance), 0);
+    $('totalCreditVal').textContent = fmt(totalDue);
+    const q = ($('creditSearch').value || '').trim().toLowerCase();
+    const list = state.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone||'').includes(q));
+    if (!list.length) {
+      $('creditList').innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:26px;">ණය පාරිභෝගිකයන් නැත.</div>`;
+      return;
+    }
+    $('creditList').innerHTML = list.map(c => {
+      let balClass = 'clear', balLbl = 'ණය ශේෂය', balVal = fmt(0);
+      if (c.balance > 0.009) { balClass = 'due'; balLbl = 'ණය ශේෂය'; balVal = fmt(c.balance); }
+      else if (c.balance < -0.009) { balClass = 'adv'; balLbl = 'අත්තිකාරම් (Advance)'; balVal = fmt(Math.abs(c.balance)); }
+      return `<div class="cust-card">
+        <div class="cust-head">
+          <div>
+            <div style="font-size:16px;font-weight:800;">${esc(c.name)}</div>
+            <div style="font-size:12.5px;color:var(--muted);">📞 ${esc(c.phone || 'අංකය නැත')}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:var(--muted);">${balLbl}</div>
+            <div class="cust-bal ${balClass}">${balVal}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <button class="btn-primary btn-sm" style="flex:1;" onclick="openCreditTxModal('payment','${c.id}')">💰 ගෙවීමක්</button>
+          <button class="btn-warn btn-sm" style="flex:1;" onclick="openCreditTxModal('credit','${c.id}')">+ ණය</button>
+          <button class="btn-secondary btn-sm" onclick="sendCreditWhatsApp('${c.id}')">💬 WhatsApp</button>
+          <button class="btn-icon" style="width:32px;height:32px;" onclick="openCustomerModal(false,'${c.id}')">✏️</button>
+          <button class="btn-icon" style="width:32px;height:32px;color:var(--danger);" onclick="deleteCustomer('${c.id}')">🗑️</button>
+        </div>
+        ${c.txs && c.txs.length ? `<div class="tx-list">
+          ${c.txs.slice(0, 15).map(tx => `
+            <div class="tx-row">
+              <div style="min-width:0;flex:1;">
+                <span style="font-weight:700;">${tx.type==='payment' ? '💰 ගෙවීමක්' : '📒 ණය'}</span>
+                <span style="color:var(--muted);"> ${esc(tx.note||'')}</span>
+                <div style="font-size:10.5px;color:var(--muted);">${new Date(tx.date).toLocaleDateString('en-LK')}</div>
+              </div>
+              <b style="color:${tx.type==='payment'?'var(--primary)':'var(--danger)'};white-space:nowrap;">
+                ${tx.type==='payment'?'-':'+'}${fmt(tx.amount)}
+              </b>
+              <button class="tx-del" onclick="deleteCreditTx('${c.id}','${tx.id}')" title="මකන්න">✕</button>
+            </div>
+          `).join('')}
+        </div>` : ''}
+      </div>`;
+    }).join('');
+  };
+
+  window.openCustomerModal = function(fromCheckout=false, editId=null) {
+    fromCheckoutNewCust = fromCheckout;
+    const c = editId ? state.customers.find(x => x.id === editId) : null;
+    $('cmId').value = c ? c.id : '';
+    $('cmTitle').textContent = c ? '✏️ පාරිභෝගිකයා සංස්කරණය' : '+ නව ණය පාරිභෝගිකයෙක්';
+    $('cmName').value = c ? c.name : '';
+    $('cmPhone').value = c ? (c.phone || '') : '';
+    $('cmOpening').value = '';
+    $('cmOpeningWrap').classList.toggle('hidden', !!c);
+    openModal('custModal');
+  };
+
+  window.saveCustomerModal = function() {
+    const id = $('cmId').value;
+    const name = $('cmName').value.trim();
+    const phone = $('cmPhone').value.trim();
+    const opening = parseFloat($('cmOpening').value) || 0;
+    if (!name) return showToast('නම ටයිප් කරන්න');
+    let saved;
+    if (id) {
+      saved = state.customers.find(x => x.id === id);
+      saved.name = name; saved.phone = phone;
+    } else {
+      saved = {
+        id: uid('c'),
+        name, phone,
+        balance: opening,
+        txs: opening > 0 ? [{ id: uid('tx'), type:'credit', amount:opening, note:'ආරම්භක ණය', date: new Date().toISOString() }] : []
+      };
+      state.customers.unshift(saved);
+    }
+    saveStore();
+    closeModal('custModal');
+    renderCreditBook();
+    if (fromCheckoutNewCust) {
+      populateCreditSelect();
+      $('chkCreditCust').value = saved.id;
+    }
+    showToast('✅ Save වුණා');
+  };
+
+  window.deleteCustomer = function(id) {
+    const c = state.customers.find(x => x.id === id);
+    if (!c) return;
+    if (!confirm(`"${c.name}" සහ ඔහුගේ ණය විස්තර මකා දමන්නද?`)) return;
+    state.customers = state.customers.filter(x => x.id !== id);
+    saveStore();
+    renderCreditBook();
+    showToast('🗑️ පාරිභෝගිකයා මකා දැම්මා');
+  };
+
+  window.clearAllCustomers = function() {
+    if (!state.customers.length) return showToast('ණය පොත දැනටමත් හිස්');
+    if (!confirm('සියලුම ණය පාරිභෝගිකයන් සම්පූර්ණයෙන්ම මකා දමන්නද?')) return;
+    state.customers = [];
+    saveStore();
+    renderCreditBook();
+    showToast('🗑️ ණය පොත හිස් කළා');
+  };
+
+  window.deleteCreditTx = function(custId, txId) {
+    const c = state.customers.find(x => x.id === custId);
+    if (!c) return;
+    if (!confirm('මෙම සටහන මකා ශේෂය නැවත ගණනය කරන්නද?')) return;
+    c.txs = c.txs.filter(t => t.id !== txId);
+    c.balance = Math.round(c.txs.reduce((s, t) => s + (t.type === 'credit' ? t.amount : -t.amount), 0) * 100) / 100;
+    saveStore();
+    renderCreditBook();
+    showToast('🗑️ සටහන මකා ශේෂය නිවැරදි කළා');
+  };
+
+  window.openCreditTxModal = function(type, custId=null) {
+    if (!state.customers.length) return showToast('පළමුව ණය පාරිභෝගිකයෙකු එකතු කරන්න');
+    $('ctxType').value = type;
+    $('ctxTitle').textContent = type === 'payment' ? '💰 ණය ගෙවීමක් සටහන් කරන්න' : '📒 අලුත් ණය සටහනක්';
+    $('ctxCustSelect').innerHTML = state.customers.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+    if (custId) $('ctxCustSelect').value = custId;
+    $('ctxAmount').value = '';
+    $('ctxNote').value = '';
+    $('overpayBox').classList.add('hidden');
+    updateCtxBalanceInfo();
+    openModal('creditTxModal');
+  };
+
+  window.updateCtxBalanceInfo = function() {
+    const c = state.customers.find(x => x.id === $('ctxCustSelect').value);
+    if (!c) return;
+    if (c.balance > 0) $('ctxBalInfo').textContent = `දැනට ණය ශේෂය: ${fmt(c.balance)}`;
+    else if (c.balance < 0) $('ctxBalInfo').textContent = `දැනට අත්තිකාරම් (Advance): ${fmt(Math.abs(c.balance))}`;
+    else $('ctxBalInfo').textContent = `දැනට ණය ශේෂය: Rs. 0.00`;
+    checkOverpayment();
+  };
+
+  window.checkOverpayment = function() {
+    const type = $('ctxType').value;
+    const c = state.customers.find(x => x.id === $('ctxCustSelect').value);
+    const amt = parseFloat($('ctxAmount').value) || 0;
+    if (type === 'payment' && c && c.balance >= 0 && amt > c.balance + 0.009) {
+      const extra = amt - c.balance;
+      $('overpayMsg').textContent = `ℹ️ ණයට වඩා ${fmt(extra)} වැඩිපුර ගෙවා ඇත!`;
+      $('overpayBox').classList.remove('hidden');
+    } else {
+      $('overpayBox').classList.add('hidden');
+    }
+  };
+
+  window.saveCreditTx = function() {
+    const type = $('ctxType').value;
+    const c = state.customers.find(x => x.id === $('ctxCustSelect').value);
+    let amt = parseFloat($('ctxAmount').value);
+    const note = $('ctxNote').value.trim();
+    if (!c) return;
+    if (isNaN(amt) || amt <= 0) return showToast('නිවැරදි මුදලක් දමන්න');
+
+    let changeMsg = '';
+    if (type === 'credit') {
+      c.balance = Math.round((c.balance + amt) * 100) / 100;
+      c.txs.unshift({ id: uid('tx'), type:'credit', amount:amt, note: note || 'ණය', date: new Date().toISOString() });
+    } else {
+      if (c.balance >= 0 && amt > c.balance + 0.009 && !$('ctxKeepAdvance').checked) {
+        const ch = amt - c.balance;
+        amt = c.balance;
+        changeMsg = ` (ඉතිරි දෙන්න: ${fmt(ch)})`;
+      }
+      if (amt > 0) {
+        c.balance = Math.round((c.balance - amt) * 100) / 100;
+        c.txs.unshift({ id: uid('tx'), type:'payment', amount:amt, note: note || 'ගෙවීමක්', date: new Date().toISOString() });
+      }
+    }
+    saveStore();
+    closeModal('creditTxModal');
+    renderCreditBook();
+    showToast('✅ සටහන් කළා' + changeMsg);
+  };
+
+  window.sendCreditWhatsApp = function(id) {
+    const c = state.customers.find(x => x.id === id);
+    if (!c) return;
+    const s = state.settings;
+    let ph = (c.phone || '').replace(/\D/g, '');
+    if (ph.startsWith('0')) ph = '94' + ph.slice(1);
+    const msg = `ආයුබෝවන් ${c.name}!\n\n*${s.shopName} (${s.shopSub})* හි ඔබගේ දැනට පවතින ණය ශේෂය: *${fmt(Math.max(0, c.balance))}*.\n\nපහසු වෙලාවක පියවන මෙන් කාරුණිකව මතක් කරමු. ස්තූතියි!`;
+    window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+
+  // ========================================================
+  // REPORTS, 7-DAY CHART, CSV, SETTINGS & BACKUP
+  // ========================================================
+  window.setReportPeriod = function(p, btn) {
+    reportPeriod = p;
+    document.querySelectorAll('#repPeriodBar .cat-pill').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderReports();
+  };
+
+  function filterSalesByPeriod(period) {
+    const now = new Date();
+    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return state.sales.filter(s => {
+      const d = new Date(s.date);
+      if (period === 'today') return d >= startOfDay;
+      if (period === 'week') return (now - d) <= 7 * 86400000;
+      if (period === 'month') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      return true;
+    });
+  }
+
+  window.renderReports = function() {
+    const list = filterSalesByPeriod(reportPeriod);
+    const rev = list.reduce((a, b) => a + b.net, 0);
+    const cost = list.reduce((a, b) => a + (b.totalCost || 0), 0);
+    const disc = list.reduce((a, b) => a + (b.discAmt || 0), 0);
+    const prof = list.reduce((a, b) => a + (b.profit ?? (b.net - (b.totalCost||0))), 0);
+    const margin = rev > 0 ? (prof / rev) * 100 : 0;
+    const totalCredit = state.customers.reduce((a, c) => a + Math.max(0, c.balance), 0);
+    const lowCount = state.products.filter(p => Number(p.stock) <= 5).length;
+
+    $('kpiRev').textContent = fmt(rev);
+    $('kpiBills').textContent = `බිල් ${list.length} ක්`;
+    $('kpiCost').textContent = fmt(cost);
+    $('kpiDisc').textContent = `වට්ටම්: ${fmt(disc)}`;
+    $('kpiProfit').textContent = fmt(prof);
+    $('kpiMargin').textContent = `ලාභ % : ${margin.toFixed(1)}%`;
+    $('kpiCredit').textContent = fmt(totalCredit);
+    $('kpiLowStock').textContent = `අඩු තොග: ${lowCount}`;
+
+    // 7-Day Chart
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const daySales = state.sales.filter(s => s.date.slice(0, 10) === key);
+      days.push({
+        lbl: d.toLocaleDateString('en-LK', { weekday:'short' }),
+        rev: daySales.reduce((a, b) => a + b.net, 0),
+        prof: daySales.reduce((a, b) => a + Math.max(0, b.profit ?? 0), 0)
+      });
+    }
+    const maxV = Math.max(100, ...days.map(d => d.rev));
+    $('weekChart').innerHTML = days.map(d => `
+      <div class="chart-col" title="${d.lbl}: Rev ${fmt(d.rev)} | Profit ${fmt(d.prof)}">
+        <div class="bar-pair">
+          <div class="bar rev" style="height:${Math.max(4, (d.rev/maxV)*100)}%;"></div>
+          <div class="bar prof" style="height:${Math.max(4, (d.prof/maxV)*100)}%;"></div>
+        </div>
+        <div class="bar-lbl">${d.lbl}</div>
+      </div>
+    `).join('');
+
+    // Sales History
+    if (!list.length) {
+      $('salesHistoryList').innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">මෙම කාලය තුළ බිල් නැත.</div>`;
+    } else {
+      $('salesHistoryList').innerHTML = list.slice(0, 40).map(b => `
+        <div class="tx-row" style="margin-bottom:6px;padding:9px 10px;">
+          <div style="min-width:0;flex:1;cursor:pointer;" onclick="viewBillById('${b.id}')">
+            <div style="font-weight:800;">${esc(b.billNo)} <span style="font-weight:500;color:var(--muted);font-size:11.5px;">• ${new Date(b.date).toLocaleString('en-LK',{dateStyle:'short',timeStyle:'short'})}</span></div>
+            <div style="font-size:11.5px;color:var(--muted);">අයිතම ${b.items.length} • ${b.payMethod.toUpperCase()} • ලාභය: <span style="color:var(--primary);">${fmt(b.profit||0)}</span></div>
+          </div>
+          <b style="color:var(--info);white-space:nowrap;">${fmt(b.net)}</b>
+          <button class="btn-icon" style="width:30px;height:30px;color:var(--danger);" onclick="deleteSale('${b.id}')">🗑️</button>
+        </div>
+      `).join('');
+    }
+  };
+
+  window.viewBillById = function(id) {
+    const b = state.sales.find(x => x.id === id);
+    if (b) openReceipt(b);
+  };
+
+  window.deleteSale = function(id) {
+    if (!confirm('මෙම බිල ඉතිහාසයෙන් මකා දමන්නද?')) return;
+    state.sales = state.sales.filter(x => x.id !== id);
+    saveStore();
+    renderReports();
+    showToast('🗑️ බිල මකා දැම්මා');
+  };
+
+  window.clearSalesHistory = function() {
+    if (!confirm('සියලුම බිල් ඉතිහාසය මකා දමන්නද?')) return;
+    state.sales = [];
+    saveStore();
+    renderReports();
+    showToast('🗑️ බිල් ඉතිහාසය මකා දැම්මා');
+  };
+
+  window.resetDemoProducts = function() {
+    if (!confirm('Sample සිල්ලර බඩු 12 නැවත එකතු කරන්නද?')) return;
+    state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    saveStore();
+    renderAll();
+    showToast('✅ Sample බඩු නැවත දැම්මා');
+  };
+
+  window.exportSalesCSV = function() {
+    if (!state.sales.length) return showToast('Export කිරීමට බිල් නැත');
+    let csv = 'BillNo,Date,Payment,Subtotal,Discount,NetTotal,Cost,NetProfit\n';
+    state.sales.forEach(b => {
+      csv += `${b.billNo},"${new Date(b.date).toLocaleString()}",${b.payMethod},${b.subtotal.toFixed(2)},${(b.discAmt||0).toFixed(2)},${b.net.toFixed(2)},${(b.totalCost||0).toFixed(2)},${(b.profit||0).toFixed(2)}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Induwara_Stores_Sales_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    showToast('📥 CSV Download වුණා');
+  };
+
+  window.saveSettings = function() {
+    state.settings.shopName = $('setShopName').value.trim() || 'Induwara Stores';
+    state.settings.shopSub = $('setShopSub').value.trim() || 'ඉඳුවර ස්ටෝර්ස්';
+    state.settings.phone = $('setShopPhone').value.trim();
+    state.settings.address = $('setShopAddr').value.trim();
+    state.settings.footer = $('setShopFooter').value.trim();
+    saveStore();
+    applyHeader();
+    showToast('💾 කඩේ විස්තර Save වුණා!');
+  };
+
+  window.exportBackupJSON = function() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Induwara_POS_Backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    showToast('⬇️ Backup Download වුණා');
+  };
+
+  window.importBackupJSON = function(ev) {
+    const f = ev.target.files?.[0];
+    ev.target.value = '';
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed.products || !parsed.settings) throw new Error('Invalid');
+        state = parsed;
+        saveStore();
+        applyTheme(); applyLang(); applyHeader(); renderAll();
+        showToast('✅ Backup Restore වුණා!');
+      } catch(e) {
+        showToast('❌ වැරදි Backup file එකක්');
+      }
+    };
+    reader.readAsText(f);
+  };
+
+  // Modal helpers
+  window.openModal = function(id) { $(id).classList.remove('hidden'); };
+  window.closeModal = function(id) { $(id).classList.add('hidden'); };
+
+  function renderAll() {
+    renderCats();
+    renderPosProducts();
+    renderInventory();
+    renderCreditBook();
+    renderReports();
+    updateBottomBillBar();
+  }
+
+  // Init
+  applyTheme();
+  applyLang();
+  applyHeader();
+  renderAll();
+})();
+</script>
+</body>
+</html>
