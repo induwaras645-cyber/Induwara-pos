@@ -69,6 +69,7 @@ html, body {
   font-size: 15px;
   line-height: 1.4;
   -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
 }
 input, select, textarea, button {
   font-family: inherit;
@@ -98,6 +99,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  user-select: none;
+  -webkit-user-select: none;
   transition: transform .08s, opacity .15s, background .15s;
 }
 button:active { transform: scale(0.97); }
@@ -161,7 +164,7 @@ button:active { transform: scale(0.97); }
 .btn-bill-top {
   background: var(--primary);
   color: #fff;
-  padding: 8px 12px;
+  padding: 8px 11px;
   font-size: 13px;
   border-radius: 10px;
   white-space: nowrap;
@@ -192,7 +195,7 @@ button:active { transform: scale(0.97); }
 .app-main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 10px 12px calc(var(--nav-h) + var(--safe-b) + 86px) 12px;
+  padding: 10px 12px calc(var(--nav-h) + var(--safe-b) + 92px) 12px;
 }
 .tab-section { display: none; }
 .tab-section.active { display: block; }
@@ -219,6 +222,13 @@ button:active { transform: scale(0.97); }
   padding: 10px 12px;
   font-size: 13px;
 }
+.btn-info {
+  background: var(--info-soft);
+  border: 1px solid rgba(56,189,248,0.4);
+  color: var(--info);
+  padding: 10px 12px;
+  font-size: 13px;
+}
 .btn-danger {
   background: var(--danger-soft);
   border: 1px solid rgba(239,68,68,0.35);
@@ -241,10 +251,73 @@ button:active { transform: scale(0.97); }
 }
 .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
 
+/* Dedicated New Bill Top Banner */
+.new-bill-banner {
+  background: linear-gradient(135deg, rgba(16,185,129,0.2), var(--card));
+  border: 1.5px solid rgba(16,185,129,0.5);
+  border-radius: 15px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.new-bill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.new-bill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.bill-mode-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.mode-btn {
+  background: var(--card-2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 9px 10px;
+  font-size: 13px;
+  border-radius: 11px;
+}
+.mode-btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.mini-cart-strip {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 145px;
+  overflow-y: auto;
+}
+.mini-cart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
 /* Quick Add Box */
 .quick-box {
   background: var(--card);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(16, 185, 129, 0.3);
   border-radius: 14px;
   padding: 10px 12px;
   margin-bottom: 10px;
@@ -262,7 +335,7 @@ button:active { transform: scale(0.97); }
 .quick-body { margin-top: 9px; display: flex; flex-direction: column; gap: 8px; }
 .quick-row-2 {
   display: grid;
-  grid-template-columns: 62px 1fr 1fr auto;
+  grid-template-columns: 60px 1fr 1fr auto;
   gap: 6px;
   align-items: center;
 }
@@ -354,9 +427,9 @@ button:active { transform: scale(0.97); }
   justify-content: center;
 }
 .scan-frame {
-  width: 78%;
+  width: 80%;
   height: 66px;
-  border: 2px solid rgba(16, 185, 129, 0.85);
+  border: 2px solid rgba(16, 185, 129, 0.9);
   border-radius: 8px;
   position: relative;
   box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35);
@@ -379,13 +452,13 @@ button:active { transform: scale(0.97); }
   position: absolute;
   left: 6px;
   top: 6px;
-  background: rgba(11, 18, 32, 0.78);
+  background: rgba(11, 18, 32, 0.82);
   color: #fff;
   font-size: 11px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 99px;
-  max-width: 58%;
+  max-width: 56%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -402,13 +475,13 @@ button:active { transform: scale(0.97); }
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: rgba(11, 18, 32, 0.8);
-  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(11, 18, 32, 0.82);
+  border: 1px solid rgba(255,255,255,0.22);
   color: #fff;
   font-size: 14px;
   padding: 0;
 }
-.scan-mini-btn.close { background: rgba(239, 68, 68, 0.85); }
+.scan-mini-btn.close { background: rgba(239, 68, 68, 0.88); }
 .scan-manual-row {
   display: flex;
   gap: 6px;
@@ -437,12 +510,19 @@ button:active { transform: scale(0.97); }
 }
 
 /* Category Pills */
+.cat-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
 .cat-bar {
   display: flex;
   gap: 7px;
   overflow-x: auto;
-  padding-bottom: 8px;
-  margin-bottom: 4px;
+  padding-bottom: 4px;
+  flex: 1;
+  min-width: 0;
   scrollbar-width: none;
 }
 .cat-bar::-webkit-scrollbar { display: none; }
@@ -461,6 +541,18 @@ button:active { transform: scale(0.97); }
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
+}
+.cat-edit-btn {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--info);
+  padding: 7px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-bottom: 4px;
 }
 
 /* Product Grid */
@@ -555,7 +647,7 @@ button:active { transform: scale(0.97); }
 }
 .stock-pill.low { background: var(--danger-soft); color: var(--danger); }
 
-/* Unified Bottom Dock (Floating Bill Bar stacked ABOVE Bottom Nav) */
+/* Unified Bottom Dock */
 .bottom-dock {
   position: fixed;
   left: 0;
@@ -692,7 +784,7 @@ button:active { transform: scale(0.97); }
   justify-content: space-between;
 }
 
-/* Credit Book */
+/* Credit Book (Compact Accordion) */
 .hero-card {
   background: linear-gradient(135deg, rgba(16,185,129,0.22), var(--card));
   border: 1px solid rgba(16,185,129,0.4);
@@ -706,29 +798,79 @@ button:active { transform: scale(0.97); }
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 12px;
-  margin-bottom: 10px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  transition: border-color .15s;
+}
+.cust-card.expanded {
+  border-color: var(--primary);
 }
 .cust-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
 }
-.cust-bal { font-size: 18px; font-weight: 800; text-align: right; }
+.cust-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.cust-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--card-2);
+  color: var(--primary);
+  font-size: 12px;
+  transition: transform .15s;
+  flex-shrink: 0;
+}
+.cust-card.expanded .cust-chevron {
+  transform: rotate(90deg);
+  background: var(--primary-soft);
+}
+.cust-sub-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tx-count-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--info);
+  background: var(--info-soft);
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+.cust-bal { font-size: 17px; font-weight: 800; text-align: right; white-space: nowrap; }
 .cust-bal.due { color: var(--danger); }
 .cust-bal.clear { color: var(--primary); }
 .cust-bal.adv { color: var(--info); }
-.tx-list {
+.cust-details {
   border-top: 1px solid var(--border);
-  padding-top: 8px;
-  margin-top: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.tx-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 170px;
+  max-height: 250px;
   overflow-y: auto;
+  margin-top: 8px;
 }
 .tx-row {
   display: flex;
@@ -737,19 +879,36 @@ button:active { transform: scale(0.97); }
   gap: 6px;
   font-size: 12.5px;
   background: var(--card-2);
-  padding: 6px 8px;
+  padding: 7px 9px;
   border-radius: 9px;
 }
 .tx-del {
   background: transparent;
   color: var(--muted);
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   font-size: 13px;
   padding: 0;
   border-radius: 6px;
+  flex-shrink: 0;
 }
 .tx-del:hover { background: var(--danger-soft); color: var(--danger); }
+
+/* Category Manager Rows */
+.cat-mgr-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 7px 9px;
+  margin-bottom: 7px;
+}
+.cat-mgr-row input {
+  padding: 7px 9px;
+  height: 38px;
+}
 
 /* Reports */
 .kpi-grid {
@@ -803,12 +962,17 @@ button:active { transform: scale(0.97); }
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.72);
+  background: rgba(2, 6, 23, 0.74);
   backdrop-filter: blur(4px);
   z-index: 100;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+}
+.modal-backdrop.top-layer {
+  z-index: 220;
+  align-items: center;
+  padding: 18px;
 }
 @media (min-width: 640px) {
   .modal-backdrop { align-items: center; padding: 16px; }
@@ -824,6 +988,10 @@ button:active { transform: scale(0.97); }
   flex-direction: column;
   overflow: hidden;
   box-shadow: var(--shadow);
+}
+.modal-backdrop.top-layer .modal-sheet {
+  border-radius: 18px;
+  max-width: 390px;
 }
 @media (min-width: 640px) {
   .modal-sheet { border-radius: 18px; max-height: 88dvh; }
@@ -848,6 +1016,9 @@ button:active { transform: scale(0.97); }
   border-top: 1px solid var(--border);
   display: flex;
   gap: 8px;
+}
+.modal-backdrop.top-layer .modal-foot {
+  padding: 12px 15px;
 }
 .form-group { margin-bottom: 11px; }
 .form-group label {
@@ -877,8 +1048,8 @@ button:active { transform: scale(0.97); }
   gap: 5px;
 }
 .qty-btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
   background: var(--card-2);
   border: 1px solid var(--border);
@@ -997,7 +1168,7 @@ button:active { transform: scale(0.97); }
   border-radius: 99px;
   font-size: 13px;
   font-weight: 700;
-  z-index: 200;
+  z-index: 300;
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s, transform .2s;
@@ -1038,27 +1209,77 @@ button:active { transform: scale(0.97); }
     </div>
   </div>
   <div class="header-actions">
-    <button class="btn-bill-top" onclick="openCartModal()">🧾 <span id="lblBillTop">බිල</span> (<span id="topCartCount">0</span>)</button>
-    <button class="btn-icon" id="btnTheme" onclick="toggleTheme()" title="Theme">☀️</button>
-    <button class="btn-lang" id="btnLang" onclick="toggleLang()">EN</button>
+    <button type="button" class="btn-bill-top" onclick="openCartModal()">🧾 <span id="lblBillTop">බිල</span> (<span id="topCartCount">0</span>)</button>
+    <button type="button" class="btn-icon" id="btnTheme" onclick="toggleTheme()" title="Theme">☀️</button>
+    <button type="button" class="btn-lang" id="btnLang" onclick="toggleLang()">EN</button>
   </div>
 </header>
 
 <main class="app-main">
   <!-- TAB 1: POS BILLING -->
   <section id="tab-pos" class="tab-section active">
+
+    <!-- DEDICATED NEW BILL CONTROL CARD -->
+    <div class="new-bill-banner">
+      <div class="new-bill-row">
+        <div class="new-bill-badge">
+          <span>🧾</span>
+          <span id="activeBillLabel">නව බිල #INV-1001</span>
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="startBrandNewBill()">🆕 <span data-t="newBillBtn">නව බිලක් සාදන්න</span></button>
+      </div>
+      <div class="bill-mode-pills">
+        <button type="button" class="mode-btn" id="modeScanBtn" onclick="toggleScanner('pos')">📷 <span data-t="scanForBill">Barcode Scan කරන්න</span></button>
+        <button type="button" class="mode-btn active" id="modeCatBtn" onclick="focusCategoryPicker()">🏷️ <span data-t="pickFromCats">කැටගරි වලින් තෝරන්න</span></button>
+      </div>
+      <div id="miniCartPreview" class="mini-cart-strip hidden"></div>
+    </div>
+
+    <!-- COMPACT INLINE BARCODE SCANNER FOR BILLING (Strictly 115px height) -->
+    <div id="scannerStrip" class="scanner-strip hidden">
+      <div class="scanner-viewport">
+        <video id="scanVideo" autoplay playsinline webkit-playsinline muted></video>
+        <div class="scan-overlay">
+          <div class="scan-frame"><div class="scan-laser"></div></div>
+        </div>
+        <div class="scan-status-pill" id="scanStatus">📷 Camera සූදානම්...</div>
+        <div class="scan-ctrl-bar">
+          <button type="button" class="scan-mini-btn" onclick="switchCamera()" title="Switch Camera">🔄</button>
+          <button type="button" class="scan-mini-btn" id="btnTorch" onclick="toggleTorch()" title="Flash">🔦</button>
+          <button type="button" class="scan-mini-btn" onclick="triggerPhotoScan('pos')" title="Photo Scan">📸</button>
+          <button type="button" class="scan-mini-btn close" onclick="stopScanner()" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="scan-manual-row">
+        <input type="text" id="manualBarcodeInput" placeholder="Barcode අංකය ටයිප් කරන්න..." onkeydown="if(event.key==='Enter')submitManualBarcode()">
+        <button type="button" class="btn-primary" onclick="submitManualBarcode()">OK</button>
+        <button type="button" class="btn-secondary" onclick="triggerPhotoScan('pos')">📸 ෆොටෝ</button>
+      </div>
+      <div class="scan-test-row">
+        <span style="font-size:11px;color:var(--muted);align-self:center;flex-shrink:0;">⚡ Test:</span>
+        <button type="button" class="scan-chip" onclick="onBarcodeDetected('4791000100011')">සම්බා හාල්</button>
+        <button type="button" class="scan-chip" onclick="onBarcodeDetected('4791000100080')">සන්ලයිට් සබන්</button>
+        <button type="button" class="scan-chip" onclick="onBarcodeDetected('4791000100066')">පොල් තෙල්</button>
+        <button type="button" class="scan-chip" onclick="testNewRandomBarcode()">+ නව Barcode</button>
+      </div>
+    </div>
+
+    <!-- Shared hidden photo input for both POS & Product Modal photo scan -->
+    <input type="file" id="photoScanInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoScan(event)">
+
+    <!-- Collapsible Quick Add -->
     <div class="quick-box">
       <div class="quick-head" onclick="toggleQuickAdd()">
-        <span>⚡ <span data-t="quickAddTitle">ක්ෂණිකව බිලට දාන්න (Quick Add)</span></span>
-        <span id="quickArrow">▾</span>
+        <span>⚡ <span data-t="quickAddTitle">ලැයිස්තුවේ නැති බඩුවක් ක්ෂණිකව දාන්න</span></span>
+        <span id="quickArrow">▸</span>
       </div>
-      <div id="quickAddBody" class="quick-body">
+      <div id="quickAddBody" class="quick-body hidden">
         <input type="text" id="qaName" data-ph="itemNamePh" placeholder="බඩුවේ නම...">
         <div class="quick-row-2">
           <input type="number" id="qaQty" value="1" min="0.01" step="any" placeholder="1">
           <input type="number" id="qaCost" min="0" step="any" data-ph="costPh" placeholder="ගත්ත Rs.">
           <input type="number" id="qaPrice" min="0" step="any" data-ph="sellPh" placeholder="විකුණන Rs.">
-          <button class="btn-primary" style="height:42px;padding:0 12px;white-space:nowrap;" onclick="quickAddItem()">+ <span data-t="toBill">බිලට</span></button>
+          <button type="button" class="btn-primary" style="height:42px;padding:0 12px;white-space:nowrap;" onclick="quickAddItem()">+ <span data-t="toBill">බිලට</span></button>
         </div>
         <label class="check-line">
           <input type="checkbox" id="qaSaveInv">
@@ -1072,40 +1293,14 @@ button:active { transform: scale(0.97); }
         <span class="s-ico">🔍</span>
         <input type="search" id="posSearch" oninput="renderPosProducts()" data-ph="searchPosPh" placeholder="බඩුවේ නම හෝ Barcode සොයන්න...">
       </div>
-      <button class="btn-scan" id="btnScanToggle" onclick="toggleScanner('pos')">📷 Scan</button>
+      <button type="button" class="btn-scan" id="btnScanToggle" onclick="toggleScanner('pos')">📷 Scan</button>
     </div>
 
-    <!-- COMPACT INLINE BARCODE SCANNER (Strictly 115px height) -->
-    <div id="scannerStrip" class="scanner-strip hidden">
-      <div class="scanner-viewport">
-        <video id="scanVideo" autoplay playsinline webkit-playsinline muted></video>
-        <div class="scan-overlay">
-          <div class="scan-frame"><div class="scan-laser"></div></div>
-        </div>
-        <div class="scan-status-pill" id="scanStatus">📷 Camera සූදානම්...</div>
-        <div class="scan-ctrl-bar">
-          <button class="scan-mini-btn" onclick="switchCamera()" title="Switch Camera">🔄</button>
-          <button class="scan-mini-btn" id="btnTorch" onclick="toggleTorch()" title="Flash">🔦</button>
-          <button class="scan-mini-btn" onclick="triggerPhotoScan()" title="Photo Scan">📸</button>
-          <button class="scan-mini-btn close" onclick="stopScanner()" title="Close">✕</button>
-        </div>
-      </div>
-      <input type="file" id="photoScanInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoScan(event)">
-      <div class="scan-manual-row">
-        <input type="text" id="manualBarcodeInput" placeholder="Barcode අංකය ටයිප් කරන්න..." onkeydown="if(event.key==='Enter')submitManualBarcode()">
-        <button class="btn-primary" onclick="submitManualBarcode()">OK</button>
-        <button class="btn-secondary" onclick="triggerPhotoScan()">📸 ෆොටෝ</button>
-      </div>
-      <div class="scan-test-row">
-        <span style="font-size:11px;color:var(--muted);align-self:center;flex-shrink:0;">⚡ Test:</span>
-        <button class="scan-chip" onclick="onBarcodeDetected('4791000100011')">සම්බා හාල්</button>
-        <button class="scan-chip" onclick="onBarcodeDetected('4791000100035')">සුදු සීනි</button>
-        <button class="scan-chip" onclick="onBarcodeDetected('4791000100066')">පොල් තෙල්</button>
-        <button class="scan-chip" onclick="onBarcodeDetected('479999' + Math.floor(1000000+Math.random()*8999999))">+ නව Barcode</button>
-      </div>
+    <!-- Category Bar + Manage Categories Button -->
+    <div class="cat-bar-wrap" id="posCategoryAnchor">
+      <div id="catBar" class="cat-bar"></div>
+      <button type="button" class="cat-edit-btn" onclick="openCatManager()" title="කැටගරි සකසන්න">⚙️ කැටගරි</button>
     </div>
-
-    <div id="catBar" class="cat-bar"></div>
 
     <div id="heldNotice" class="hidden" style="margin-bottom:8px;"></div>
 
@@ -1115,15 +1310,17 @@ button:active { transform: scale(0.97); }
   <!-- TAB 2: INVENTORY & PRICES -->
   <section id="tab-inv" class="tab-section">
     <div class="toolbar">
-      <button class="btn-primary" onclick="openProductModal()">+ <span data-t="addProd">අලුත් බඩුවක්</span></button>
-      <button class="btn-secondary" onclick="openBulkModal()">📋 <span data-t="bulkAdd">එකවර ගොඩක් දාන්න</span></button>
-      <button class="btn-secondary" id="btnMultiSelect" onclick="toggleInvSelectMode()">☑️ <span data-t="selectDel">තෝරා මකන්න</span></button>
-      <button class="btn-danger hidden" id="btnDelSelected" onclick="deleteSelectedProducts()">🗑️ මකන්න (<span id="selCount">0</span>)</button>
-      <button class="btn-danger" onclick="clearAllProducts()">🗑️ <span data-t="clearAll">සියල්ල මකන්න</span></button>
+      <button type="button" class="btn-primary" onclick="openProductModal()">+ <span data-t="addProd">අලුත් බඩුවක්</span></button>
+      <button type="button" class="btn-info" onclick="openProductModalWithScan()">📷 <span data-t="scanAddProd">Barcode Scan කර බඩුවක් දාන්න</span></button>
+      <button type="button" class="btn-secondary" onclick="openCatManager()">🏷️ <span data-t="manageCats">කැටගරි සකසන්න</span></button>
+      <button type="button" class="btn-secondary" onclick="openBulkModal()">📋 <span data-t="bulkAdd">එකවර ගොඩක්</span></button>
+      <button type="button" class="btn-secondary" id="btnMultiSelect" onclick="toggleInvSelectMode()">☑️ <span data-t="selectDel">තෝරා මකන්න</span></button>
+      <button type="button" class="btn-danger hidden" id="btnDelSelected" onclick="deleteSelectedProducts()">🗑️ මකන්න (<span id="selCount">0</span>)</button>
+      <button type="button" class="btn-danger" onclick="clearAllProducts()">🗑️ <span data-t="clearAll">සියල්ල මකන්න</span></button>
     </div>
 
     <div class="info-banner">
-      💡 <span data-t="invTip">සෑම බඩුවකම <b>ගත්ත මිල (Cost)</b>, <b>විකුණන මිල (Selling)</b> සහ <b>Stock</b> කෙලින්ම කොටුවේ වෙනස් කරන්න — ඒ මොහොතේම Save වී සැබෑ ලාභය පෙන්වයි!</span>
+      💡 <span data-t="invTip"><b>📷 Barcode Scan කර බඩුවක් දාන්න</b> ඔබා භාණ්ඩයේ Barcode එක ස්කෑන් කර නම හා මිල Save කරන්න — පසුව බිල හදද්දී Scan කළ සැණින් මිලත් සමඟ බිලට වැටේ!</span>
     </div>
 
     <div class="search-row">
@@ -1131,8 +1328,10 @@ button:active { transform: scale(0.97); }
         <span class="s-ico">🔍</span>
         <input type="search" id="invSearch" oninput="renderInventory()" data-ph="searchInvPh" placeholder="බඩු සොයන්න (නම හෝ Barcode)...">
       </div>
-      <button class="btn-secondary" id="btnLowFilter" onclick="toggleLowStockFilter()" style="height:44px;white-space:nowrap;">⚠️ Low</button>
+      <button type="button" class="btn-secondary" id="btnLowFilter" onclick="toggleLowStockFilter()" style="height:44px;white-space:nowrap;">⚠️ Low</button>
     </div>
+
+    <div id="invCatBar" class="cat-bar" style="margin-bottom:8px;"></div>
 
     <div id="invList"></div>
   </section>
@@ -1143,10 +1342,14 @@ button:active { transform: scale(0.97); }
       <div class="hero-label" data-t="totalCreditDue">මුළු ණය ශේෂය (Total Credit Due)</div>
       <div class="hero-val" id="totalCreditVal">Rs. 0.00</div>
       <div class="toolbar" style="margin-bottom:0;">
-        <button class="btn-primary" onclick="openCustomerModal()">+ <span data-t="newCustomer">නව පාරිභෝගිකයෙක්</span></button>
-        <button class="btn-secondary" onclick="openCreditTxModal('credit')">+ <span data-t="addCreditNote">ණය සටහනක්</span></button>
-        <button class="btn-danger" onclick="clearAllCustomers()">🗑️ <span data-t="clearCredits">සියලුම ණය කාරයෝ මකන්න</span></button>
+        <button type="button" class="btn-primary" onclick="openCustomerModal()">+ <span data-t="newCustomer">නව පාරිභෝගිකයෙක්</span></button>
+        <button type="button" class="btn-secondary" onclick="openCreditTxModal('credit')">+ <span data-t="addCreditNote">ණය සටහනක්</span></button>
+        <button type="button" class="btn-danger" onclick="clearAllCustomers()">🗑️ <span data-t="clearCredits">සියලුම ණය කාරයෝ මකන්න</span></button>
       </div>
+    </div>
+
+    <div class="info-banner" style="margin-bottom:8px;">
+      👆 පාරිභෝගිකයාගේ <b>නම මත Tap කළ විට</b> එයා කලින් ගත්ත විස්තර සහ ගනුදෙනු බලාගත හැක.
     </div>
 
     <div class="search-row">
@@ -1161,11 +1364,11 @@ button:active { transform: scale(0.97); }
 
   <!-- TAB 4: REPORTS & SETTINGS -->
   <section id="tab-reports" class="tab-section">
-    <div class="cat-bar" id="repPeriodBar">
-      <button class="cat-pill active" data-p="today" onclick="setReportPeriod('today', this)">අද (Today)</button>
-      <button class="cat-pill" data-p="week" onclick="setReportPeriod('week', this)">දින 7 (Week)</button>
-      <button class="cat-pill" data-p="month" onclick="setReportPeriod('month', this)">මේ මාසය</button>
-      <button class="cat-pill" data-p="all" onclick="setReportPeriod('all', this)">සියල්ල (All)</button>
+    <div class="cat-bar" id="repPeriodBar" style="margin-bottom:10px;">
+      <button type="button" class="cat-pill active" data-p="today" onclick="setReportPeriod('today', this)">අද (Today)</button>
+      <button type="button" class="cat-pill" data-p="week" onclick="setReportPeriod('week', this)">දින 7 (Week)</button>
+      <button type="button" class="cat-pill" data-p="month" onclick="setReportPeriod('month', this)">මේ මාසය</button>
+      <button type="button" class="cat-pill" data-p="all" onclick="setReportPeriod('all', this)">සියල්ල (All)</button>
     </div>
 
     <div class="kpi-grid">
@@ -1202,7 +1405,7 @@ button:active { transform: scale(0.97); }
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
         <b style="font-size:14px;">🧾 බිල් ඉතිහාසය (Sales History)</b>
-        <button class="btn-secondary btn-sm" onclick="exportSalesCSV()">📥 CSV Export</button>
+        <button type="button" class="btn-secondary btn-sm" onclick="exportSalesCSV()">📥 CSV Export</button>
       </div>
       <div id="salesHistoryList"></div>
     </div>
@@ -1234,9 +1437,9 @@ button:active { transform: scale(0.97); }
         <input type="text" id="setShopFooter">
       </div>
       <div class="toolbar">
-        <button class="btn-primary" onclick="saveSettings()">💾 විස්තර Save කරන්න</button>
-        <button class="btn-secondary" onclick="exportBackupJSON()">⬇️ Backup (JSON)</button>
-        <button class="btn-secondary" onclick="document.getElementById('restoreInput').click()">⬆️ Restore</button>
+        <button type="button" class="btn-primary" onclick="saveSettings()">💾 විස්තර Save කරන්න</button>
+        <button type="button" class="btn-secondary" onclick="exportBackupJSON()">⬇️ Backup (JSON)</button>
+        <button type="button" class="btn-secondary" onclick="triggerRestoreInput()">⬆️ Restore</button>
         <input type="file" id="restoreInput" accept=".json" class="hidden" onchange="importBackupJSON(event)">
       </div>
     </div>
@@ -1244,10 +1447,10 @@ button:active { transform: scale(0.97); }
     <div class="card" style="border-color:rgba(239,68,68,0.35);">
       <b style="font-size:14px;color:var(--danger);display:block;margin-bottom:8px;">🧹 දත්ත පිරිසිදු කරන්න (Data Cleanup)</b>
       <div class="toolbar" style="margin-bottom:0;">
-        <button class="btn-danger btn-sm" onclick="clearSalesHistory()">බිල් ඉතිහාසය මකන්න</button>
-        <button class="btn-danger btn-sm" onclick="clearAllCustomers()">ණය පොත මකන්න</button>
-        <button class="btn-danger btn-sm" onclick="clearAllProducts()">බඩු සියල්ල මකන්න</button>
-        <button class="btn-secondary btn-sm" onclick="resetDemoProducts()">🔄 Sample බඩු නැවත දාන්න</button>
+        <button type="button" class="btn-danger btn-sm" onclick="clearSalesHistory()">බිල් ඉතිහාසය මකන්න</button>
+        <button type="button" class="btn-danger btn-sm" onclick="clearAllCustomers()">ණය පොත මකන්න</button>
+        <button type="button" class="btn-danger btn-sm" onclick="clearAllProducts()">බඩු සියල්ල මකන්න</button>
+        <button type="button" class="btn-secondary btn-sm" onclick="resetDemoProducts()">🔄 Sample බඩු නැවත දාන්න</button>
       </div>
     </div>
   </section>
@@ -1261,23 +1464,23 @@ button:active { transform: scale(0.97); }
         <span class="bill-bar-count" id="fbCount">අයිතම 0 ක් බිලේ ඇත</span>
         <span class="bill-bar-total" id="fbTotal">Rs. 0.00</span>
       </div>
-      <div class="bill-bar-btn">🧾 බිල හදන්න →</div>
+      <div class="bill-bar-btn">🧾 බිල අවසන් කරන්න →</div>
     </div>
   </div>
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="pos" onclick="switchTab('pos')">
+    <button type="button" class="nav-item active" data-tab="pos" onclick="switchTab('pos')">
       <span class="nav-ico">🧾</span>
       <span data-t="navPos">බිල හදන්න</span>
     </button>
-    <button class="nav-item" data-tab="inv" onclick="switchTab('inv')">
+    <button type="button" class="nav-item" data-tab="inv" onclick="switchTab('inv')">
       <span class="nav-ico">📦</span>
       <span data-t="navInv">බඩු & ගණන්</span>
     </button>
-    <button class="nav-item" data-tab="credit" onclick="switchTab('credit')">
+    <button type="button" class="nav-item" data-tab="credit" onclick="switchTab('credit')">
       <span class="nav-ico">📒</span>
       <span data-t="navCredit">ණය පොත</span>
     </button>
-    <button class="nav-item" data-tab="reports" onclick="switchTab('reports')">
+    <button type="button" class="nav-item" data-tab="reports" onclick="switchTab('reports')">
       <span class="nav-ico">📊</span>
       <span data-t="navRep">වාර්තා</span>
     </button>
@@ -1290,9 +1493,9 @@ button:active { transform: scale(0.97); }
     <div class="modal-head">
       <div class="modal-title">🧾 බිල සාදන්න (Checkout)</div>
       <div style="display:flex;gap:6px;">
-        <button class="btn-secondary btn-sm" onclick="holdCurrentBill()">⏸ Hold</button>
-        <button class="btn-danger btn-sm" onclick="clearCart()">🗑️</button>
-        <button class="btn-icon" onclick="closeModal('cartModal')">✕</button>
+        <button type="button" class="btn-secondary btn-sm" onclick="holdCurrentBill()">⏸ Hold</button>
+        <button type="button" class="btn-danger btn-sm" onclick="clearCart()">🗑️</button>
+        <button type="button" class="btn-icon" onclick="closeModal('cartModal')">✕</button>
       </div>
     </div>
     <div class="modal-body">
@@ -1303,8 +1506,8 @@ button:active { transform: scale(0.97); }
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
             <b style="font-size:13px;">🏷️ වට්ටම (Discount)</b>
             <div class="seg-toggle">
-              <button id="discTypePct" class="active" onclick="setDiscType('pct')">%</button>
-              <button id="discTypeRs" onclick="setDiscType('rs')">Rs.</button>
+              <button type="button" id="discTypePct" class="active" onclick="setDiscType('pct')">%</button>
+              <button type="button" id="discTypeRs" onclick="setDiscType('rs')">Rs.</button>
             </div>
           </div>
           <input type="number" id="discInput" min="0" step="any" placeholder="0" oninput="updateCheckoutTotals()">
@@ -1319,20 +1522,20 @@ button:active { transform: scale(0.97); }
         </div>
 
         <div class="pay-tabs">
-          <button class="pay-tab active" data-pm="cash" onclick="setPayMethod('cash')">💵 මුදල්</button>
-          <button class="pay-tab" data-pm="card" onclick="setPayMethod('card')">💳 කාඩ්</button>
-          <button class="pay-tab" data-pm="credit" onclick="setPayMethod('credit')">📒 ණයට</button>
+          <button type="button" class="pay-tab active" data-pm="cash" onclick="setPayMethod('cash')">💵 මුදල්</button>
+          <button type="button" class="pay-tab" data-pm="card" onclick="setPayMethod('card')">💳 කාඩ්</button>
+          <button type="button" class="pay-tab" data-pm="credit" onclick="setPayMethod('credit')">📒 ණයට</button>
         </div>
 
         <div id="cashPayBox" class="card" style="margin-bottom:0;">
           <label style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px;">දුන් මුදල (Cash Received Rs.)</label>
           <input type="number" id="cashTendered" min="0" step="any" placeholder="දුන් මුදල..." oninput="updateChangeDisplay()">
           <div class="chip-row">
-            <button class="quick-chip" onclick="setExactCash()">හරි ගාන</button>
-            <button class="quick-chip" onclick="setCashVal(100)">100</button>
-            <button class="quick-chip" onclick="setCashVal(500)">500</button>
-            <button class="quick-chip" onclick="setCashVal(1000)">1000</button>
-            <button class="quick-chip" onclick="setCashVal(5000)">5000</button>
+            <button type="button" class="quick-chip" onclick="setExactCash()">හරි ගාන</button>
+            <button type="button" class="quick-chip" onclick="setCashVal(100)">100</button>
+            <button type="button" class="quick-chip" onclick="setCashVal(500)">500</button>
+            <button type="button" class="quick-chip" onclick="setCashVal(1000)">1000</button>
+            <button type="button" class="quick-chip" onclick="setCashVal(5000)">5000</button>
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:15px;">
             <span>ඉතිරි දෙන්න (Change):</span>
@@ -1344,13 +1547,13 @@ button:active { transform: scale(0.97); }
           <label style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px;">ණය පාරිභෝගිකයා තෝරන්න</label>
           <div style="display:flex;gap:6px;">
             <select id="chkCreditCust"></select>
-            <button class="btn-secondary" style="white-space:nowrap;" onclick="openCustomerModal(true)">+ නව</button>
+            <button type="button" class="btn-secondary" style="white-space:nowrap;" onclick="openCustomerModal(true)">+ නව</button>
           </div>
         </div>
       </div>
     </div>
     <div class="modal-foot">
-      <button class="btn-primary" style="flex:1;height:46px;font-size:15px;" onclick="completeSale()">✅ බිල සාදන්න</button>
+      <button type="button" class="btn-primary" style="flex:1;height:46px;font-size:15px;" onclick="completeSale()">✅ බිල සාදන්න</button>
     </div>
   </div>
 </div>
@@ -1360,16 +1563,17 @@ button:active { transform: scale(0.97); }
   <div class="modal-sheet">
     <div class="modal-head">
       <div class="modal-title">🧾 බිල්පත (Receipt)</div>
-      <button class="btn-icon" onclick="closeModal('receiptModal')">✕</button>
+      <button type="button" class="btn-icon" onclick="closeModal('receiptModal')">✕</button>
     </div>
     <div class="modal-body">
       <div id="receiptPrintArea" class="receipt-paper"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn-primary" onclick="downloadReceiptPNG()">🖼️ Image Save (PNG)</button>
-        <button class="btn-primary" style="background:#16a34a;" onclick="shareReceiptWhatsApp()">💬 WhatsApp යවන්න</button>
-        <button class="btn-secondary" onclick="copyReceiptText()">📋 Copy කරන්න</button>
-        <button class="btn-secondary" onclick="window.print()">🖨️ Print කරන්න</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <button type="button" class="btn-primary" onclick="downloadReceiptPNG()">🖼️ Image Save (PNG)</button>
+        <button type="button" class="btn-primary" style="background:#16a34a;" onclick="shareReceiptWhatsApp()">💬 WhatsApp යවන්න</button>
+        <button type="button" class="btn-secondary" onclick="copyReceiptText()">📋 Copy කරන්න</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">🖨️ Print කරන්න</button>
       </div>
+      <button type="button" class="btn-info" style="width:100%;" onclick="closeModal('receiptModal');startBrandNewBill(true)">🆕 නව බිලක් සාදන්න</button>
     </div>
   </div>
 </div>
@@ -1379,17 +1583,17 @@ button:active { transform: scale(0.97); }
   <div class="modal-sheet">
     <div class="modal-head">
       <div class="modal-title" id="wtTitle">⚖️ බර තෝරන්න</div>
-      <button class="btn-icon" onclick="closeModal('weightModal')">✕</button>
+      <button type="button" class="btn-icon" onclick="closeModal('weightModal')">✕</button>
     </div>
     <div class="modal-body">
       <div style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="wtPriceInfo"></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
-        <button class="btn-secondary" onclick="addWeightQty(0.1)">100g</button>
-        <button class="btn-secondary" onclick="addWeightQty(0.25)">250g</button>
-        <button class="btn-secondary" onclick="addWeightQty(0.5)">500g</button>
-        <button class="btn-secondary" onclick="addWeightQty(0.75)">750g</button>
-        <button class="btn-primary" onclick="addWeightQty(1)">1 kg</button>
-        <button class="btn-secondary" onclick="addWeightQty(2)">2 kg</button>
+        <button type="button" class="btn-secondary" onclick="addWeightQty(0.1)">100g</button>
+        <button type="button" class="btn-secondary" onclick="addWeightQty(0.25)">250g</button>
+        <button type="button" class="btn-secondary" onclick="addWeightQty(0.5)">500g</button>
+        <button type="button" class="btn-secondary" onclick="addWeightQty(0.75)">750g</button>
+        <button type="button" class="btn-primary" onclick="addWeightQty(1)">1 kg</button>
+        <button type="button" class="btn-secondary" onclick="addWeightQty(2)">2 kg</button>
       </div>
       <div class="form-row-2">
         <div class="form-group">
@@ -1401,21 +1605,51 @@ button:active { transform: scale(0.97); }
           <input type="number" id="wtCustomG" step="any" min="1" placeholder="උදා: 350">
         </div>
       </div>
-      <button class="btn-primary" style="width:100%;" onclick="addCustomWeight()">+ බිලට එකතු කරන්න</button>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="addCustomWeight()">+ බිලට එකතු කරන්න</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL: ADD / EDIT PRODUCT -->
-<div id="prodModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('prodModal')">
+<!-- MODAL: ADD / EDIT PRODUCT (WITH BUILT-IN INLINE BARCODE SCANNER) -->
+<div id="prodModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeProdModal()">
   <div class="modal-sheet">
     <div class="modal-head">
       <div class="modal-title" id="pmTitle">+ අලුත් බඩුවක්</div>
-      <button class="btn-icon" onclick="closeModal('prodModal')">✕</button>
+      <button type="button" class="btn-icon" onclick="closeProdModal()">✕</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="pmId">
       <input type="hidden" id="pmAutoAddCart" value="0">
+
+      <!-- Inline Barcode Scanner directly inside Product Modal -->
+      <div class="form-group">
+        <label>Barcode අංකය (ස්කෑන් කර Save කරන්න — බිල හදද්දී Auto මිල වැටේ)</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="pmBarcode" placeholder="Barcode Scan හෝ ටයිප් කරන්න...">
+          <button type="button" class="btn-primary" id="btnPmScan" style="white-space:nowrap;padding:0 13px;" onclick="toggleProductModalScanner()">📷 Scan</button>
+        </div>
+      </div>
+
+      <div id="pmScannerStrip" class="scanner-strip hidden" style="margin-bottom:11px;">
+        <div class="scanner-viewport">
+          <video id="pmScanVideo" autoplay playsinline webkit-playsinline muted></video>
+          <div class="scan-overlay">
+            <div class="scan-frame"><div class="scan-laser"></div></div>
+          </div>
+          <div class="scan-status-pill" id="pmScanStatus">📷 Barcode රතු ඉරට අල්ලන්න</div>
+          <div class="scan-ctrl-bar">
+            <button type="button" class="scan-mini-btn" onclick="switchCamera()" title="Switch">🔄</button>
+            <button type="button" class="scan-mini-btn" onclick="toggleTorch()" title="Flash">🔦</button>
+            <button type="button" class="scan-mini-btn" onclick="triggerPhotoScan('prodModal')" title="Photo">📸</button>
+            <button type="button" class="scan-mini-btn close" onclick="stopScanner()" title="Close">✕</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span style="font-size:11.5px;color:var(--muted);">Barcode හඳුනාගත් සැණින් ඉහළ කොටුවට වැටේ</span>
+          <button type="button" class="btn-secondary btn-sm" onclick="triggerPhotoScan('prodModal')">📸 ෆොටෝ Scan</button>
+        </div>
+      </div>
+
       <div class="form-group">
         <label>බඩුවේ නම *</label>
         <input type="text" id="pmName" placeholder="උදා: සම්බා හාල් 1kg">
@@ -1433,14 +1667,8 @@ button:active { transform: scale(0.97); }
       <div id="pmProfitPreview" class="profit-badge" style="margin-bottom:10px;">ලාභය: Rs. 0.00 (0%)</div>
       <div class="form-row-2">
         <div class="form-group">
-          <label>වර්ගය (Category)</label>
-          <select id="pmCat">
-            <option value="සහල්/ධාන්‍ය">සහල්/ධාන්‍ය</option>
-            <option value="කිරි/බීම">කිරි/බීම</option>
-            <option value="එළවළු/පලතුරු">එළවළු/පලතුරු</option>
-            <option value="ගෘහස්ථ">ගෘහස්ථ</option>
-            <option value="වෙනත්">වෙනත්</option>
-          </select>
+          <label>කැටගරිය (Category)</label>
+          <select id="pmCat"></select>
         </div>
         <div class="form-group">
           <label>ඒකකය (Unit)</label>
@@ -1451,22 +1679,39 @@ button:active { transform: scale(0.97); }
           </select>
         </div>
       </div>
-      <div class="form-row-2">
-        <div class="form-group">
-          <label>තොගය (Stock)</label>
-          <input type="number" id="pmStock" value="20" step="any">
-        </div>
-        <div class="form-group">
-          <label>Barcode අංකය (විකල්ප)</label>
-          <div style="display:flex;gap:5px;">
-            <input type="text" id="pmBarcode" placeholder="479...">
-            <button type="button" class="btn-secondary btn-sm" onclick="scanIntoProductModal()">📷</button>
-          </div>
-        </div>
+      <div class="form-group">
+        <label>තොගය (Stock)</label>
+        <input type="number" id="pmStock" value="20" step="any">
       </div>
     </div>
     <div class="modal-foot">
-      <button class="btn-primary" style="flex:1;" id="pmSaveBtn" onclick="saveProductModal()">💾 Save කරන්න</button>
+      <button type="button" class="btn-primary" style="flex:1;" id="pmSaveBtn" onclick="saveProductModal()">💾 Save කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MANAGE CATEGORIES (ADD / EDIT / DELETE) -->
+<div id="catMgrModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('catMgrModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title">🏷️ කැටගරි කළමනාකරණය (Categories)</div>
+      <button type="button" class="btn-icon" onclick="closeModal('catMgrModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>අලුත් කැටගරියක් එකතු කරන්න (උදා: මස්/මාළු, බේකරි, බෙහෙත්)</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="newCatInput" placeholder="නව කැටගරි නම..." onkeydown="if(event.key==='Enter')addNewCategory()">
+          <button type="button" class="btn-primary" style="white-space:nowrap;" onclick="addNewCategory()">+ එකතු කරන්න</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        පවතින කැටගරි වෙනස් කර <b>💾</b> ඔබන්න, හෝ <b>🗑️</b> ඔබා ඉවත් කරන්න:
+      </div>
+      <div id="catMgrList"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-secondary" style="flex:1;" onclick="closeModal('catMgrModal')">අවසන් (Done)</button>
     </div>
   </div>
 </div>
@@ -1476,7 +1721,7 @@ button:active { transform: scale(0.97); }
   <div class="modal-sheet">
     <div class="modal-head">
       <div class="modal-title">📋 එකවර බඩු ගොඩක් දාන්න</div>
-      <button class="btn-icon" onclick="closeModal('bulkModal')">✕</button>
+      <button type="button" class="btn-icon" onclick="closeModal('bulkModal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="info-banner">
@@ -1490,7 +1735,7 @@ button:active { transform: scale(0.97); }
       <textarea id="bulkText" rows="7" placeholder="බඩු ලැයිස්තුව මෙහි ටයිප් හෝ Paste කරන්න..."></textarea>
     </div>
     <div class="modal-foot">
-      <button class="btn-primary" style="flex:1;" onclick="processBulkAdd()">✅ සේරම එකතු කරන්න</button>
+      <button type="button" class="btn-primary" style="flex:1;" onclick="processBulkAdd()">✅ සේරම එකතු කරන්න</button>
     </div>
   </div>
 </div>
@@ -1500,7 +1745,7 @@ button:active { transform: scale(0.97); }
   <div class="modal-sheet">
     <div class="modal-head">
       <div class="modal-title" id="cmTitle">+ නව ණය පාරිභෝගිකයෙක්</div>
-      <button class="btn-icon" onclick="closeModal('custModal')">✕</button>
+      <button type="button" class="btn-icon" onclick="closeModal('custModal')">✕</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="cmId">
@@ -1518,7 +1763,7 @@ button:active { transform: scale(0.97); }
       </div>
     </div>
     <div class="modal-foot">
-      <button class="btn-primary" style="flex:1;" onclick="saveCustomerModal()">💾 Save කරන්න</button>
+      <button type="button" class="btn-primary" style="flex:1;" onclick="saveCustomerModal()">💾 Save කරන්න</button>
     </div>
   </div>
 </div>
@@ -1528,7 +1773,7 @@ button:active { transform: scale(0.97); }
   <div class="modal-sheet">
     <div class="modal-head">
       <div class="modal-title" id="ctxTitle">💰 ණය ගෙවීමක්</div>
-      <button class="btn-icon" onclick="closeModal('creditTxModal')">✕</button>
+      <button type="button" class="btn-icon" onclick="closeModal('creditTxModal')">✕</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="ctxType">
@@ -1554,33 +1799,42 @@ button:active { transform: scale(0.97); }
       </div>
     </div>
     <div class="modal-foot">
-      <button class="btn-primary" style="flex:1;" onclick="saveCreditTx()">✅ සටහන් කරන්න</button>
+      <button type="button" class="btn-primary" style="flex:1;" onclick="saveCreditTx()">✅ සටහන් කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- IN-APP CONFIRM MODAL (Replaces browser confirm() so every button works 100% on iOS/PWA/WebView) -->
+<div id="confirmModal" class="modal-backdrop top-layer hidden" onclick="if(event.target===this)resolveConfirm(false)">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="cfmTitle">තහවුරු කරන්න</div>
+      <button type="button" class="btn-icon" onclick="resolveConfirm(false)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="cfmMsg" style="font-size:14.5px;line-height:1.5;"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-secondary" style="flex:1;" onclick="resolveConfirm(false)">නැත (Cancel)</button>
+      <button type="button" class="btn-danger-solid" id="cfmYesBtn" style="flex:1;" onclick="resolveConfirm(true)">ඔව් (Yes)</button>
     </div>
   </div>
 </div>
 
 <div id="toast" class="toast"></div>
 
-<!-- Optional ZXing library for iPhone Safari live barcode scanning (graceful offline fallback built-in) -->
-<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" async></script>
+<!-- ZXing library for iPhone Safari live barcode scanning (with backup CDN + offline EAN-13 fallback) -->
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" async onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.async=true;document.head.appendChild(s);"></script>
 
 <script>
 (function(){
   'use strict';
 
-  // Prevent iOS pinch/double-tap zoom
+  // Prevent iOS pinch-to-zoom without swallowing fast button taps
   document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
   document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
-  let lastTouchEnd = 0;
-  document.addEventListener('touchend', e => {
-    const now = Date.now();
-    if (now - lastTouchEnd <= 280) {
-      if (!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) e.preventDefault();
-    }
-    lastTouchEnd = now;
-  }, { passive: false });
 
-  // Safe Storage Wrapper
+  // Safe Storage Wrapper (keeps exact same key 'induwara_pos_v5' so existing saved data is preserved!)
   const STORE_KEY = 'induwara_pos_v5';
   const memFallback = {};
   function loadStore() {
@@ -1594,6 +1848,8 @@ button:active { transform: scale(0.97); }
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
     memFallback.data = state;
   }
+
+  const DEFAULT_CATEGORIES = ['සහල්/ධාන්‍ය','කිරි/බීම','එළවළු/පලතුරු','මස්/මාළු','ගෘහස්ථ','වෙනත්'];
 
   const DEFAULT_PRODUCTS = [
     { id:'p1', name:'සම්බා හාල් 1kg', cat:'සහල්/ධාන්‍ය', unit:'kg', cost:215, price:240, stock:50, barcode:'4791000100011' },
@@ -1622,22 +1878,38 @@ button:active { transform: scale(0.97); }
     settings: {
       shopName: 'Induwara Stores',
       shopSub: 'ඉඳුවර ස්ටෝර්ස්',
-      phone: '077 000 0000',
-      address: 'ශ්‍රී ලංකාව',
+      phone: '0768858269',
+      address: '7/33 Watagala, Dewahuwa',
       footer: 'නැවත එන්න — ස්තූතියි! (Thank You)'
     },
+    categories: DEFAULT_CATEGORIES.slice(),
     products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
     customers: JSON.parse(JSON.stringify(DEFAULT_CUSTOMERS)),
     sales: [],
     billSeq: 1001
   };
 
+  function ensureStateSchema() {
+    if (!Array.isArray(state.categories) || !state.categories.length) {
+      const set = new Set(DEFAULT_CATEGORIES);
+      (state.products || []).forEach(p => { if (p.cat) set.add(p.cat); });
+      state.categories = Array.from(set);
+      saveStore();
+    }
+    if (!Array.isArray(state.products)) state.products = [];
+    if (!Array.isArray(state.customers)) state.customers = [];
+    if (!Array.isArray(state.sales)) state.sales = [];
+    if (!state.billSeq) state.billSeq = 1001;
+  }
+  ensureStateSchema();
+
   // Runtime state
   let activeTab = 'pos';
   let activeCat = 'ALL';
+  let activeInvCat = 'ALL';
   let cart = [];
   let heldBill = null;
-  let discType = 'pct'; // 'pct' or 'rs'
+  let discType = 'pct';
   let payMethod = 'cash';
   let currentReceipt = null;
   let weightProdId = null;
@@ -1646,6 +1918,7 @@ button:active { transform: scale(0.97); }
   let lowStockOnly = false;
   let reportPeriod = 'today';
   let fromCheckoutNewCust = false;
+  let expandedCustIds = new Set(); // Credit Book accordion state (all collapsed by default)
 
   // Helpers
   const $ = id => document.getElementById(id);
@@ -1654,13 +1927,31 @@ button:active { transform: scale(0.97); }
   const fmtShort = n => (Number(n)||0).toLocaleString('en-LK', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+  // In-App Confirm Modal (never relies on blocked browser confirm())
+  let confirmCallback = null;
+  function askConfirm(title, message, onYes, isDanger=true) {
+    $('cfmTitle').textContent = title || 'තහවුරු කරන්න';
+    $('cfmMsg').textContent = message;
+    const yesBtn = $('cfmYesBtn');
+    yesBtn.className = isDanger ? 'btn-danger-solid' : 'btn-primary';
+    yesBtn.style.flex = '1';
+    confirmCallback = onYes;
+    openModal('confirmModal');
+  }
+  window.resolveConfirm = function(ok) {
+    const cb = confirmCallback;
+    confirmCallback = null;
+    closeModal('confirmModal');
+    if (ok && typeof cb === 'function') cb();
+  };
+
   let toastTimer = null;
   function showToast(msg) {
     const t = $('toast');
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
   }
 
   function beep(freq=1100, dur=0.09) {
@@ -1681,16 +1972,20 @@ button:active { transform: scale(0.97); }
   // Translations
   const I18N = {
     si: {
-      quickAddTitle:'ක්ෂණිකව බිලට දාන්න (Quick Add)', toBill:'බිලට', saveToInv:'බඩු ලැයිස්තුවටත් Save කරන්න',
-      addProd:'අලුත් බඩුවක්', bulkAdd:'එකවර ගොඩක් දාන්න', selectDel:'තෝරා මකන්න', clearAll:'සියල්ල මකන්න',
+      newBillBtn:'නව බිලක් සාදන්න', scanForBill:'Barcode Scan කරන්න', pickFromCats:'කැටගරි වලින් තෝරන්න',
+      quickAddTitle:'ලැයිස්තුවේ නැති බඩුවක් ක්ෂණිකව දාන්න', toBill:'බිලට', saveToInv:'බඩු ලැයිස්තුවටත් Save කරන්න',
+      addProd:'අලුත් බඩුවක්', scanAddProd:'Barcode Scan කර බඩුවක් දාන්න', manageCats:'කැටගරි සකසන්න',
+      bulkAdd:'එකවර ගොඩක්', selectDel:'තෝරා මකන්න', clearAll:'සියල්ල මකන්න',
       totalCreditDue:'මුළු ණය ශේෂය (Total Credit Due)', newCustomer:'නව පාරිභෝගිකයෙක්', addCreditNote:'ණය සටහනක්',
       clearCredits:'සියලුම ණය කාරයෝ මකන්න', navPos:'බිල හදන්න', navInv:'බඩු & ගණන්', navCredit:'ණය පොත', navRep:'වාර්තා',
       itemNamePh:'බඩුවේ නම...', costPh:'ගත්ත Rs.', sellPh:'විකුණන Rs.', searchPosPh:'බඩුවේ නම හෝ Barcode සොයන්න...',
       searchInvPh:'බඩු සොයන්න (නම හෝ Barcode)...', billTop:'බිල'
     },
     en: {
-      quickAddTitle:'Quick Add Any Item', toBill:'Add', saveToInv:'Also save to Inventory',
-      addProd:'New Product', bulkAdd:'Bulk Add', selectDel:'Select Delete', clearAll:'Clear All',
+      newBillBtn:'New Bill', scanForBill:'Scan Barcode', pickFromCats:'Select by Category',
+      quickAddTitle:'Quick Add Unlisted Item', toBill:'Add', saveToInv:'Also save to Inventory',
+      addProd:'New Product', scanAddProd:'Scan Barcode & Add', manageCats:'Manage Categories',
+      bulkAdd:'Bulk Add', selectDel:'Select Delete', clearAll:'Clear All',
       totalCreditDue:'Total Credit Due', newCustomer:'New Customer', addCreditNote:'Add Credit',
       clearCredits:'Clear All Credits', navPos:'POS Bill', navInv:'Inventory', navCredit:'Credit Book', navRep:'Reports',
       itemNamePh:'Item name...', costPh:'Cost Rs.', sellPh:'Sell Rs.', searchPosPh:'Search item name or Barcode...',
@@ -1738,18 +2033,24 @@ button:active { transform: scale(0.97); }
     $('setShopPhone').value = state.settings.phone || '';
     $('setShopAddr').value = state.settings.address || '';
     $('setShopFooter').value = state.settings.footer || '';
+    updateActiveBillLabel();
+  }
+
+  function updateActiveBillLabel() {
+    const lbl = state.lang === 'si' ? `නව බිල #INV-${state.billSeq}` : `New Bill #INV-${state.billSeq}`;
+    $('activeBillLabel').textContent = lbl;
   }
 
   // Navigation
   window.switchTab = function(tab) {
     activeTab = tab;
-    if (tab !== 'pos' && scannerRunning) stopScanner();
+    if (scannerRunning) stopScanner();
     document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
     $('tab-' + tab).classList.add('active');
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     window.scrollTo({ top: 0, behavior: 'instant' });
     updateBottomBillBar();
-    if (tab === 'inv') renderInventory();
+    if (tab === 'inv') { renderInvCats(); renderInventory(); }
     if (tab === 'credit') renderCreditBook();
     if (tab === 'reports') renderReports();
   };
@@ -1762,16 +2063,193 @@ button:active { transform: scale(0.97); }
     arrow.textContent = hide ? '▸' : '▾';
   };
 
-  // POS Rendering
-  const CATS = ['ALL','සහල්/ධාන්‍ය','කිරි/බීම','එළවළු/පලතුරු','ගෘහස්ථ','වෙනත්'];
+  // ========================================================
+  // DEDICATED NEW BILL FLOW (Scan + Category Selection)
+  // ========================================================
+  function doResetNewBill() {
+    cart = [];
+    $('discInput').value = '';
+    $('cashTendered').value = '';
+    $('posSearch').value = '';
+    activeCat = 'ALL';
+    if (activeTab !== 'pos') switchTab('pos');
+    updateActiveBillLabel();
+    renderCats();
+    renderPosProducts();
+    updateBottomBillBar();
+    showToast(`🆕 නව බිල #INV-${state.billSeq} ආරම්භ කළා — Scan හෝ කැටගරි වලින් බඩු තෝරන්න!`);
+  }
+
+  window.startBrandNewBill = function(skipConfirm=false) {
+    if (cart.length > 0 && !skipConfirm) {
+      askConfirm('🆕 නව බිලක් සාදන්න', 'දැනට බිලේ ඇති අයිතම ඉවත් කර අලුතෙන්ම නව බිලක් පටන් ගන්නද?', doResetNewBill, true);
+      return;
+    }
+    doResetNewBill();
+  };
+
+  window.focusCategoryPicker = function() {
+    if (scannerRunning && scanTarget === 'pos') stopScanner();
+    $('modeCatBtn').classList.add('active');
+    $('modeScanBtn').classList.remove('active');
+    const anchor = $('posCategoryAnchor');
+    if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  function renderMiniCartPreview() {
+    const box = $('miniCartPreview');
+    if (!cart.length) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    box.classList.remove('hidden');
+    box.innerHTML = cart.map((c, idx) => `
+      <div class="mini-cart-row">
+        <span style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          <b>${esc(c.name)}</b> <span style="color:var(--muted);">(${c.qty}${esc(c.unit)})</span>
+        </span>
+        <span style="color:var(--primary);font-weight:700;white-space:nowrap;">${fmtShort(c.price * c.qty)}</span>
+        <button type="button" class="tx-del" style="width:24px;height:24px;font-size:12px;" onclick="removeCartItem(${idx})" title="Remove">✕</button>
+      </div>
+    `).join('');
+  }
+
+  // ========================================================
+  // CUSTOMIZABLE CATEGORIES (Add / Edit / Delete)
+  // ========================================================
+  function populateCatDropdown(selectedVal) {
+    const sel = $('pmCat');
+    if (!sel) return;
+    sel.innerHTML = state.categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (selectedVal && state.categories.includes(selectedVal)) {
+      sel.value = selectedVal;
+    } else if (state.categories.length) {
+      sel.value = state.categories[0];
+    }
+  }
+
   function renderCats() {
-    $('catBar').innerHTML = CATS.map(c => {
+    if (activeCat !== 'ALL' && !state.categories.includes(activeCat)) activeCat = 'ALL';
+    const allList = ['ALL', ...state.categories];
+    $('catBar').innerHTML = allList.map((c, idx) => {
       const lbl = c === 'ALL' ? (state.lang === 'si' ? 'සියල්ල' : 'All') : c;
-      return `<button class="cat-pill ${activeCat===c?'active':''}" onclick="setCat('${c}')">${esc(lbl)}</button>`;
+      return `<button type="button" class="cat-pill ${activeCat===c?'active':''}" onclick="setCatIdx(${idx - 1})">${esc(lbl)}</button>`;
     }).join('');
   }
-  window.setCat = function(c) { activeCat = c; renderCats(); renderPosProducts(); };
 
+  function renderInvCats() {
+    if (activeInvCat !== 'ALL' && !state.categories.includes(activeInvCat)) activeInvCat = 'ALL';
+    const allList = ['ALL', ...state.categories];
+    $('invCatBar').innerHTML = allList.map((c, idx) => {
+      const lbl = c === 'ALL' ? (state.lang === 'si' ? 'සියල්ල' : 'All') : c;
+      return `<button type="button" class="cat-pill ${activeInvCat===c?'active':''}" onclick="setInvCatIdx(${idx - 1})">${esc(lbl)}</button>`;
+    }).join('');
+  }
+
+  window.setCatIdx = function(idx) {
+    activeCat = idx < 0 ? 'ALL' : (state.categories[idx] || 'ALL');
+    renderCats();
+    renderPosProducts();
+  };
+  window.setInvCatIdx = function(idx) {
+    activeInvCat = idx < 0 ? 'ALL' : (state.categories[idx] || 'ALL');
+    renderInvCats();
+    renderInventory();
+  };
+
+  window.openCatManager = function() {
+    $('newCatInput').value = '';
+    renderCatManagerList();
+    openModal('catMgrModal');
+  };
+
+  function renderCatManagerList() {
+    if (!state.categories.length) {
+      $('catMgrList').innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">කැටගරි කිසිවක් නැත.</div>`;
+      return;
+    }
+    $('catMgrList').innerHTML = state.categories.map((cat, idx) => {
+      const count = state.products.filter(p => p.cat === cat).length;
+      return `
+        <div class="cat-mgr-row">
+          <input type="text" id="catEdit_${idx}" value="${esc(cat)}">
+          <span style="font-size:11px;color:var(--muted);white-space:nowrap;">(${count})</span>
+          <button type="button" class="btn-primary btn-sm" onclick="renameCategory(${idx})" title="Save">💾</button>
+          <button type="button" class="btn-danger btn-sm" onclick="deleteCategory(${idx})" title="Delete">🗑️</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.addNewCategory = function() {
+    const name = ($('newCatInput').value || '').trim();
+    if (!name) return showToast('කැටගරි නමක් ටයිප් කරන්න');
+    if (state.categories.some(c => c.toLowerCase() === name.toLowerCase())) {
+      return showToast('මෙම කැටගරිය දැනටමත් ඇත');
+    }
+    state.categories.push(name);
+    saveStore();
+    $('newCatInput').value = '';
+    renderCatManagerList();
+    renderCats();
+    renderInvCats();
+    populateCatDropdown();
+    showToast(`✅ "${name}" කැටගරිය එකතු කළා!`);
+  };
+
+  window.renameCategory = function(idx) {
+    const oldName = state.categories[idx];
+    const inp = $('catEdit_' + idx);
+    const newName = (inp?.value || '').trim();
+    if (!newName) return showToast('නම හිස් විය නොහැක');
+    if (newName === oldName) return showToast('වෙනසක් නැත');
+    if (state.categories.some((c, i) => i !== idx && c.toLowerCase() === newName.toLowerCase())) {
+      return showToast('ඒ නමින් තවත් කැටගරියක් ඇත');
+    }
+    state.categories[idx] = newName;
+    state.products.forEach(p => { if (p.cat === oldName) p.cat = newName; });
+    if (activeCat === oldName) activeCat = newName;
+    if (activeInvCat === oldName) activeInvCat = newName;
+    saveStore();
+    renderCatManagerList();
+    renderCats();
+    renderInvCats();
+    renderPosProducts();
+    renderInventory();
+    populateCatDropdown();
+    showToast(`💾 "${newName}" ලෙස වෙනස් කළා!`);
+  };
+
+  window.deleteCategory = function(idx) {
+    const name = state.categories[idx];
+    if (state.categories.length <= 1) {
+      return showToast('අවම වශයෙන් එක් කැටගරියක්වත් තිබිය යුතුයි');
+    }
+    const count = state.products.filter(p => p.cat === name).length;
+    const msg = count > 0
+      ? `"${name}" කැටගරිය ඉවත් කරන්නද? එහි ඇති බඩු ${count} වෙනත් කැටගරියකට මාරු වේ.`
+      : `"${name}" කැටගරිය ඉවත් කරන්නද?`;
+    askConfirm('🗑️ කැටගරිය ඉවත් කරන්න', msg, () => {
+      state.categories.splice(idx, 1);
+      const fallbackCat = state.categories.includes('වෙනත්') ? 'වෙනත්' : state.categories[0];
+      state.products.forEach(p => { if (p.cat === name) p.cat = fallbackCat; });
+      if (activeCat === name) activeCat = 'ALL';
+      if (activeInvCat === name) activeInvCat = 'ALL';
+      saveStore();
+      renderCatManagerList();
+      renderCats();
+      renderInvCats();
+      renderPosProducts();
+      renderInventory();
+      populateCatDropdown();
+      showToast(`🗑️ "${name}" ඉවත් කළා`);
+    }, true);
+  };
+
+  // ========================================================
+  // POS PRODUCT GRID
+  // ========================================================
   window.renderPosProducts = function() {
     const q = ($('posSearch').value || '').trim().toLowerCase();
     const list = state.products.filter(p => {
@@ -1780,12 +2258,11 @@ button:active { transform: scale(0.97); }
       return matchCat && matchQ;
     });
 
-    // Held bill notice
     if (heldBill && heldBill.length) {
       $('heldNotice').classList.remove('hidden');
       $('heldNotice').innerHTML = `<div class="info-banner" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0;">
         <span>⏸ Hold කළ බිලක් ඇත (${heldBill.length} items)</span>
-        <button class="btn-primary btn-sm" onclick="recallHeldBill()">නැවත ගන්න</button>
+        <button type="button" class="btn-primary btn-sm" onclick="recallHeldBill()">නැවත ගන්න</button>
       </div>`;
     } else {
       $('heldNotice').classList.add('hidden');
@@ -1793,7 +2270,7 @@ button:active { transform: scale(0.97); }
 
     if (!list.length) {
       $('posProdGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px 12px;color:var(--muted);">
-        බඩු කිසිවක් හමු නොවීය.<br><button class="btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('inv');openProductModal()">+ අලුත් බඩුවක් දාන්න</button>
+        මෙම කැටගරියේ බඩු කිසිවක් හමු නොවීය.<br><button type="button" class="btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('inv');openProductModal()">+ අලුත් බඩුවක් දාන්න</button>
       </div>`;
       return;
     }
@@ -1863,10 +2340,10 @@ button:active { transform: scale(0.97); }
         qty: Math.round(qty * 1000) / 1000
       });
     }
-    beep(950, 0.05);
+    beep(1050, 0.06);
     updateBottomBillBar();
     renderPosProducts();
-    showToast(`+ ${p.name}`);
+    showToast(`✅ ${p.name} — ${fmt(p.price * qty)}`);
   }
 
   window.quickAddItem = function() {
@@ -1878,7 +2355,8 @@ button:active { transform: scale(0.97); }
     if (isNaN(price) || price <= 0) return showToast('විකුණන මිල (Rs.) දමන්න');
     let prodId = null;
     if ($('qaSaveInv').checked) {
-      const np = { id: uid('p'), name, cat:'වෙනත්', unit:'pcs', cost, price, stock:20, barcode:'' };
+      const fallbackCat = state.categories.includes('වෙනත්') ? 'වෙනත්' : (state.categories[0] || 'වෙනත්');
+      const np = { id: uid('p'), name, cat: fallbackCat, unit:'pcs', cost, price, stock:20, barcode:'' };
       state.products.unshift(np);
       prodId = np.id;
       saveStore();
@@ -1891,7 +2369,7 @@ button:active { transform: scale(0.97); }
     beep(950, 0.06);
     updateBottomBillBar();
     renderPosProducts();
-    showToast(`✅ ${name} බිලට දැම්මා`);
+    showToast(`✅ ${name} — ${fmt(price * qty)} බිලට දැම්මා`);
   };
 
   function calcCartMetrics() {
@@ -1924,6 +2402,7 @@ button:active { transform: scale(0.97); }
     } else {
       wrap.classList.add('hidden');
     }
+    renderMiniCartPreview();
   }
 
   // Cart Modal & Checkout
@@ -1934,7 +2413,7 @@ button:active { transform: scale(0.97); }
 
   function renderCartModal() {
     if (!cart.length) {
-      $('cartItemsList').innerHTML = `<div style="text-align:center;padding:28px 10px;color:var(--muted);">බිල හිස්! බඩු කාඩ් මත tap කර හෝ Scan කර බඩු එකතු කරන්න.</div>`;
+      $('cartItemsList').innerHTML = `<div style="text-align:center;padding:28px 10px;color:var(--muted);">බිල හිස්! Barcode Scan කර හෝ කැටගරි වලින් බඩු තෝරා එකතු කරන්න.</div>`;
       $('checkoutControls').classList.add('hidden');
       return;
     }
@@ -1946,10 +2425,10 @@ button:active { transform: scale(0.97); }
           <div style="font-size:12px;color:var(--muted);">${fmt(c.price)} × ${c.qty} ${esc(c.unit)} = <b style="color:var(--primary);">${fmt(c.price*c.qty)}</b></div>
         </div>
         <div class="qty-ctrl">
-          <button class="qty-btn" onclick="changeCartQty(${idx}, -1)">−</button>
+          <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, -1)">−</button>
           <span style="min-width:28px;text-align:center;font-weight:700;font-size:13px;">${c.qty}</span>
-          <button class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
-          <button class="qty-btn" style="color:var(--danger);" onclick="removeCartItem(${idx})">✕</button>
+          <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+          <button type="button" class="qty-btn" style="color:var(--danger);" onclick="removeCartItem(${idx})">✕</button>
         </div>
       </div>
     `).join('');
@@ -1973,7 +2452,7 @@ button:active { transform: scale(0.97); }
     cart.splice(idx, 1);
     updateBottomBillBar();
     renderPosProducts();
-    renderCartModal();
+    if (!$('cartModal').classList.contains('hidden')) renderCartModal();
   };
 
   window.clearCart = function() {
@@ -2022,8 +2501,8 @@ button:active { transform: scale(0.97); }
   function renderDiscChips() {
     const vals = discType === 'pct' ? [2, 5, 10, 15, 20] : [50, 100, 200, 500];
     $('discQuickChips').innerHTML = vals.map(v =>
-      `<button class="quick-chip" onclick="setQuickDisc(${v})">${discType==='pct'? v+'%' : 'Rs.'+v}</button>`
-    ).join('') + `<button class="quick-chip" onclick="setQuickDisc('')">0</button>`;
+      `<button type="button" class="quick-chip" onclick="setQuickDisc(${v})">${discType==='pct'? v+'%' : 'Rs.'+v}</button>`
+    ).join('') + `<button type="button" class="quick-chip" onclick="setQuickDisc('')">0</button>`;
   }
 
   window.updateCheckoutTotals = function() {
@@ -2091,12 +2570,13 @@ button:active { transform: scale(0.97); }
       if (!cust) return;
       custName = cust.name;
       paid = 0;
+      const itemsSummary = cart.map(i => `${i.name} (${i.qty}${i.unit})`).slice(0, 3).join(', ') + (cart.length > 3 ? '...' : '');
       cust.balance = Math.round((cust.balance + m.net) * 100) / 100;
       cust.txs.unshift({
         id: uid('tx'),
         type: 'credit',
         amount: m.net,
-        note: `බිල #${state.billSeq}`,
+        note: `බිල #INV-${state.billSeq}: ${itemsSummary}`,
         date: new Date().toISOString()
       });
     }
@@ -2134,6 +2614,7 @@ button:active { transform: scale(0.97); }
     $('discInput').value = '';
     $('cashTendered').value = '';
     closeModal('cartModal');
+    updateActiveBillLabel();
     updateBottomBillBar();
     renderPosProducts();
     beep(1300, 0.12);
@@ -2268,10 +2749,11 @@ button:active { transform: scale(0.97); }
   };
 
   // ========================================================
-  // COMPACT INLINE BARCODE SCANNER (Triple-Engine: Native + ZXing + Pure-JS EAN-13)
+  // COMPACT INLINE BARCODE SCANNER (Works inside POS & inside Product Modal!)
   // ========================================================
   let scannerRunning = false;
   let scanTarget = 'pos'; // 'pos' or 'prodModal'
+  let photoScanTarget = 'pos';
   let mediaStream = null;
   let facingMode = 'environment';
   let torchOn = false;
@@ -2279,33 +2761,52 @@ button:active { transform: scale(0.97); }
   let lastScannedCode = '';
   let lastScannedAt = 0;
   let zxingReader = null;
+  let scanFrameFlip = false;
   const scanCanvas = document.createElement('canvas');
   const scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
 
+  function getActiveVideoEl() {
+    return scanTarget === 'prodModal' ? $('pmScanVideo') : $('scanVideo');
+  }
+  function setScanStatus(msg) {
+    const el = scanTarget === 'prodModal' ? $('pmScanStatus') : $('scanStatus');
+    if (el) el.textContent = msg;
+  }
+
+  window.testNewRandomBarcode = function() {
+    onBarcodeDetected('479999' + Math.floor(1000000 + Math.random() * 8999999));
+  };
+
   window.toggleScanner = function(target='pos') {
     if (scannerRunning && scanTarget === target) { stopScanner(); return; }
+    if (scannerRunning) stopScanner();
     scanTarget = target;
     startScanner();
   };
 
-  window.scanIntoProductModal = function() {
-    closeModal('prodModal');
-    switchTab('pos');
-    scanTarget = 'prodModal';
-    startScanner();
+  window.toggleProductModalScanner = function() {
+    toggleScanner('prodModal');
   };
 
   async function startScanner() {
-    toggleQuickAdd(true); // collapse quick add so products stay visible
-    $('scannerStrip').classList.remove('hidden');
-    $('btnScanToggle').classList.add('active');
-    $('btnScanToggle').textContent = '✕ Close';
-    $('scanStatus').textContent = '📷 Camera අරඹමින්...';
+    if (scanTarget === 'pos') {
+      toggleQuickAdd(true);
+      $('scannerStrip').classList.remove('hidden');
+      $('btnScanToggle').classList.add('active');
+      $('btnScanToggle').textContent = '✕ Close';
+      $('modeScanBtn').classList.add('active');
+      $('modeCatBtn').classList.remove('active');
+    } else {
+      $('pmScannerStrip').classList.remove('hidden');
+      $('btnPmScan').classList.add('btn-danger');
+      $('btnPmScan').textContent = '✕ Close';
+    }
+    setScanStatus('📷 Camera අරඹමින්...');
     scannerRunning = true;
 
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('HTTPS අවශ්‍යයි (Netlify)');
+        throw new Error('HTTPS අවශ්‍යයි');
       }
       mediaStream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -2315,15 +2816,15 @@ button:active { transform: scale(0.97); }
         },
         audio: false
       });
-      const v = $('scanVideo');
+      const v = getActiveVideoEl();
       v.srcObject = mediaStream;
       v.setAttribute('playsinline', 'true');
       v.setAttribute('webkit-playsinline', 'true');
       await v.play();
-      $('scanStatus').textContent = '🟢 Barcode රතු ඉරට අල්ලන්න';
+      setScanStatus('🟢 Barcode රතු ඉරට අල්ලන්න');
       startDecodeLoop();
     } catch(err) {
-      $('scanStatus').textContent = '⚠️ Camera අවහිරයි — ෆොටෝ Scan / අංකය භාවිතා කරන්න';
+      setScanStatus('⚠️ Camera අවහිරයි — ෆොටෝ Scan / අංකය භාවිතා කරන්න');
     }
   }
 
@@ -2334,18 +2835,24 @@ button:active { transform: scale(0.97); }
       mediaStream.getTracks().forEach(t => t.stop());
       mediaStream = null;
     }
-    const v = $('scanVideo');
-    if (v) v.srcObject = null;
+    ['scanVideo','pmScanVideo'].forEach(id => { const v = $(id); if (v) v.srcObject = null; });
     torchOn = false;
     $('scannerStrip').classList.add('hidden');
+    $('pmScannerStrip').classList.add('hidden');
     $('btnScanToggle').classList.remove('active');
     $('btnScanToggle').textContent = '📷 Scan';
+    $('modeScanBtn').classList.remove('active');
+    $('modeCatBtn').classList.add('active');
+    const pmBtn = $('btnPmScan');
+    if (pmBtn) { pmBtn.classList.remove('btn-danger'); pmBtn.textContent = '📷 Scan'; }
   };
 
   window.switchCamera = function() {
     facingMode = facingMode === 'environment' ? 'user' : 'environment';
     if (scannerRunning) {
-      if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+      const t = scanTarget;
+      stopScanner();
+      scanTarget = t;
       startScanner();
     }
   };
@@ -2391,14 +2898,12 @@ button:active { transform: scale(0.97); }
   }
 
   async function decodeFromCanvas(canvas) {
-    // Engine 1: Native BarcodeDetector
     if (nativeDetector) {
       try {
         const res = await nativeDetector.detect(canvas);
         if (res && res.length && res[0].rawValue) return res[0].rawValue;
       } catch(e) {}
     }
-    // Engine 2: ZXing MultiFormatReader (works great on iOS Safari!)
     const reader = getZXingReader();
     if (reader && window.ZXing) {
       try {
@@ -2414,29 +2919,38 @@ button:active { transform: scale(0.97); }
         if (result && result.getText) return result.getText();
       } catch(e) {}
     }
-    // Engine 3: Offline Pure-JS EAN-13 Fallback
     return decodeEAN13PureJS(canvas);
   }
 
   function startDecodeLoop() {
     if (!scannerRunning) return;
-    const v = $('scanVideo');
-    if (v.readyState >= 2 && v.videoWidth > 0) {
-      // Crop center horizontal strip matching laser frame for fast, accurate decode
+    const v = getActiveVideoEl();
+    if (v && v.readyState >= 2 && v.videoWidth > 0) {
       const vw = v.videoWidth, vh = v.videoHeight;
-      const cw = Math.min(vw, 720);
-      const ch = Math.floor(cw * (vh / vw));
-      scanCanvas.width = cw;
-      scanCanvas.height = ch;
-      scanCtx.drawImage(v, 0, 0, cw, ch);
+      scanFrameFlip = !scanFrameFlip;
+      if (scanFrameFlip) {
+        const sy = Math.floor(vh * 0.22);
+        const sh = Math.floor(vh * 0.56);
+        const cw = Math.min(vw, 800);
+        const ch = Math.floor(cw * (sh / vw));
+        scanCanvas.width = cw;
+        scanCanvas.height = ch;
+        scanCtx.drawImage(v, 0, sy, vw, sh, 0, 0, cw, ch);
+      } else {
+        const cw = Math.min(vw, 720);
+        const ch = Math.floor(cw * (vh / vw));
+        scanCanvas.width = cw;
+        scanCanvas.height = ch;
+        scanCtx.drawImage(v, 0, 0, cw, ch);
+      }
       decodeFromCanvas(scanCanvas).then(code => {
         if (code && scannerRunning) onBarcodeDetected(code);
-        if (scannerRunning) scanLoopTimer = setTimeout(startDecodeLoop, 220);
+        if (scannerRunning) scanLoopTimer = setTimeout(startDecodeLoop, 200);
       }).catch(() => {
-        if (scannerRunning) scanLoopTimer = setTimeout(startDecodeLoop, 300);
+        if (scannerRunning) scanLoopTimer = setTimeout(startDecodeLoop, 280);
       });
     } else {
-      scanLoopTimer = setTimeout(startDecodeLoop, 250);
+      scanLoopTimer = setTimeout(startDecodeLoop, 220);
     }
   }
 
@@ -2449,7 +2963,7 @@ button:active { transform: scale(0.97); }
     try {
       const w = canvas.width, h = canvas.height;
       const ctx = canvas.getContext('2d');
-      const rows = [Math.floor(h*0.5), Math.floor(h*0.42), Math.floor(h*0.58)];
+      const rows = [Math.floor(h*0.5), Math.floor(h*0.4), Math.floor(h*0.6)];
       for (const y of rows) {
         const line = ctx.getImageData(0, y, w, 1).data;
         const gray = new Uint8Array(w);
@@ -2458,7 +2972,7 @@ button:active { transform: scale(0.97); }
           const g = (line[x*4]*77 + line[x*4+1]*150 + line[x*4+2]*29) >> 8;
           gray[x] = g; if (g<min) min=g; if (g>max) max=g;
         }
-        if (max - min < 45) continue;
+        if (max - min < 42) continue;
         const thr = (min + max) / 2;
         const runs = [];
         let cur = gray[0] < thr ? 1 : 0, len = 1;
@@ -2501,12 +3015,17 @@ button:active { transform: scale(0.97); }
     return null;
   }
 
-  window.triggerPhotoScan = function() { $('photoScanInput').click(); };
+  window.triggerPhotoScan = function(target='pos') {
+    photoScanTarget = target;
+    $('photoScanInput').click();
+  };
+
   window.handlePhotoScan = function(ev) {
     const file = ev.target.files?.[0];
     ev.target.value = '';
     if (!file) return;
-    $('scanStatus').textContent = '🔍 ෆොටෝ එක කියවමින්...';
+    scanTarget = photoScanTarget;
+    setScanStatus('🔍 ෆොටෝ එක කියවමින්...');
     const img = new Image();
     img.onload = async () => {
       const maxW = 1000;
@@ -2518,7 +3037,7 @@ button:active { transform: scale(0.97); }
       if (code) {
         onBarcodeDetected(code);
       } else {
-        $('scanStatus').textContent = '❌ ෆොටෝවේ Barcode හමු නොවීය';
+        setScanStatus('❌ ෆොටෝවේ Barcode හමු නොවීය');
         showToast('Barcode පැහැදිලිව නොපෙනුණි — නැවත උත්සාහ කරන්න');
       }
     };
@@ -2529,6 +3048,7 @@ button:active { transform: scale(0.97); }
     const code = $('manualBarcodeInput').value.trim();
     if (!code) return;
     $('manualBarcodeInput').value = '';
+    scanTarget = 'pos';
     onBarcodeDetected(code);
   };
 
@@ -2540,12 +3060,23 @@ button:active { transform: scale(0.97); }
     if (now - hwLast > 90) hwBuf = '';
     hwLast = now;
     if (e.key === 'Enter' && hwBuf.length >= 5) {
+      scanTarget = $('prodModal').classList.contains('hidden') ? 'pos' : 'prodModal';
       onBarcodeDetected(hwBuf);
       hwBuf = '';
     } else if (e.key.length === 1) {
       hwBuf += e.key;
     }
   });
+
+  // Smart Barcode Lookup (exact match + leading-zero EAN/UPC normalization)
+  function findProductByBarcode(code) {
+    const clean = String(code || '').trim();
+    if (!clean) return null;
+    let found = state.products.find(p => (p.barcode || '').trim() === clean);
+    if (found) return found;
+    const stripped = clean.replace(/^0+/, '');
+    return state.products.find(p => (p.barcode || '').trim().replace(/^0+/, '') === stripped && stripped.length >= 5) || null;
+  }
 
   window.onBarcodeDetected = function(raw) {
     const code = String(raw || '').trim();
@@ -2559,24 +3090,37 @@ button:active { transform: scale(0.97); }
     if (scanTarget === 'prodModal') {
       stopScanner();
       $('pmBarcode').value = code;
-      openModal('prodModal');
-      showToast('📷 Barcode: ' + code);
+      const existing = findProductByBarcode(code);
+      const currentEditId = $('pmId').value;
+      if (existing && existing.id !== currentEditId) {
+        askConfirm(
+          'ℹ️ Barcode දැනටමත් ඇත',
+          `"${existing.name}" (${fmt(existing.price)}) දැනටමත් මෙම Barcode එකෙන් Save කර ඇත. එය සංස්කරණය කරන්නද?`,
+          () => openProductModal(existing.id),
+          false
+        );
+      } else {
+        showToast('✅ Barcode ස්කෑන් විය: ' + code);
+        if (!$('pmName').value.trim()) $('pmName').focus();
+      }
       return;
     }
 
-    const found = state.products.find(p => (p.barcode || '').trim() === code);
+    // POS Billing Mode: auto add with saved selling price!
+    const found = findProductByBarcode(code);
     if (found) {
-      $('scanStatus').textContent = '✅ ' + found.name;
+      setScanStatus(`✅ ${found.name} (${fmt(found.price)})`);
       if (found.unit === 'kg') tapProduct(found.id);
       else addToCart(found, 1);
     } else {
-      $('scanStatus').textContent = '🆕 නව Barcode: ' + code;
+      setScanStatus('🆕 නව Barcode: ' + code);
+      stopScanner();
       openProductModal(null, code, true);
     }
   };
 
   // ========================================================
-  // INVENTORY & PRICES (With Cost, Selling, Live Profit & Delete)
+  // INVENTORY & PRICES (With Scan-to-Add, Cost, Selling, Live Profit & Delete)
   // ========================================================
   window.toggleLowStockFilter = function() {
     lowStockOnly = !lowStockOnly;
@@ -2602,32 +3146,35 @@ button:active { transform: scale(0.97); }
 
   window.deleteSelectedProducts = function() {
     if (!selectedInvIds.size) return showToast('මකන්න බඩු තෝරන්න');
-    if (!confirm(`තෝරාගත් බඩු ${selectedInvIds.size} මකා දමන්නද?`)) return;
-    state.products = state.products.filter(p => !selectedInvIds.has(p.id));
-    saveStore();
-    toggleInvSelectMode();
-    renderPosProducts();
-    showToast('🗑️ තෝරාගත් බඩු මකා දැම්මා');
+    askConfirm('🗑️ බඩු මකා දමන්න', `තෝරාගත් බඩු ${selectedInvIds.size} මකා දමන්නද?`, () => {
+      state.products = state.products.filter(p => !selectedInvIds.has(p.id));
+      saveStore();
+      toggleInvSelectMode();
+      renderPosProducts();
+      showToast('🗑️ තෝරාගත් බඩු මකා දැම්මා');
+    }, true);
   };
 
   window.clearAllProducts = function() {
     if (!state.products.length) return showToast('බඩු ලැයිස්තුව දැනටමත් හිස්');
-    if (!confirm('සියලුම බඩු ලැයිස්තුව සම්පූර්ණයෙන්ම මකා දමන්නද?')) return;
-    state.products = [];
-    saveStore();
-    renderInventory();
-    renderPosProducts();
-    showToast('🗑️ සියලුම බඩු මකා දැම්මා');
+    askConfirm('🗑️ සියලුම බඩු මකන්න', 'සියලුම බඩු ලැයිස්තුව සම්පූර්ණයෙන්ම මකා දමන්නද?', () => {
+      state.products = [];
+      saveStore();
+      renderInventory();
+      renderPosProducts();
+      showToast('🗑️ සියලුම බඩු මකා දැම්මා');
+    }, true);
   };
 
   window.renderInventory = function() {
     const q = ($('invSearch').value || '').trim().toLowerCase();
     const list = state.products.filter(p => {
       if (lowStockOnly && Number(p.stock) > 5) return false;
+      if (activeInvCat !== 'ALL' && p.cat !== activeInvCat) return false;
       return !q || p.name.toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q);
     });
     if (!list.length) {
-      $('invList').innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:26px;">බඩු කිසිවක් නැත. "+ අලුත් බඩුවක්" ඔබා එකතු කරන්න.</div>`;
+      $('invList').innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:26px;">බඩු කිසිවක් නැත. "+ අලුත් බඩුවක්" හෝ "📷 Barcode Scan කර බඩුවක් දාන්න" ඔබා එකතු කරන්න.</div>`;
       return;
     }
     $('invList').innerHTML = list.map(p => {
@@ -2649,8 +3196,8 @@ button:active { transform: scale(0.97); }
             </div>
           </div>
           <div style="display:flex;gap:5px;">
-            <button class="btn-icon" onclick="openProductModal('${p.id}')">✏️</button>
-            <button class="btn-icon" style="color:var(--danger);" onclick="deleteProduct('${p.id}')">🗑️</button>
+            <button type="button" class="btn-icon" onclick="openProductModal('${p.id}')">✏️</button>
+            <button type="button" class="btn-icon" style="color:var(--danger);" onclick="deleteProduct('${p.id}')">🗑️</button>
           </div>
         </div>
         <div class="inv-inputs">
@@ -2668,8 +3215,8 @@ button:active { transform: scale(0.97); }
           </div>
         </div>
         <div class="inv-actions">
-          <button class="btn-secondary btn-sm" onclick="addStockQuick('${p.id}', 10)">+10 Stock</button>
-          <button class="btn-secondary btn-sm" onclick="addStockQuick('${p.id}', 50)">+50 Stock</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="addStockQuick('${p.id}', 10)">+10 Stock</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="addStockQuick('${p.id}', 50)">+50 Stock</button>
         </div>
       </div>`;
     }).join('');
@@ -2704,15 +3251,17 @@ button:active { transform: scale(0.97); }
   window.deleteProduct = function(id) {
     const p = state.products.find(x => x.id === id);
     if (!p) return;
-    if (!confirm(`"${p.name}" මකා දමන්නද?`)) return;
-    state.products = state.products.filter(x => x.id !== id);
-    saveStore();
-    renderInventory();
-    renderPosProducts();
-    showToast('🗑️ බඩුව මකා දැම්මා');
+    askConfirm('🗑️ බඩුව මකන්න', `"${p.name}" ලැයිස්තුවෙන් මකා දමන්නද?`, () => {
+      state.products = state.products.filter(x => x.id !== id);
+      saveStore();
+      renderInventory();
+      renderPosProducts();
+      showToast('🗑️ බඩුව මකා දැම්මා');
+    }, true);
   };
 
-  window.openProductModal = function(id=null, prefillBarcode='', autoAddCart=false) {
+  window.openProductModal = function(id=null, prefillBarcode='', autoAddCart=false, startScanNow=false) {
+    if (scannerRunning) stopScanner();
     const p = id ? state.products.find(x => x.id === id) : null;
     $('pmId').value = p ? p.id : '';
     $('pmAutoAddCart').value = autoAddCart ? '1' : '0';
@@ -2720,13 +3269,25 @@ button:active { transform: scale(0.97); }
     $('pmName').value = p ? p.name : '';
     $('pmCost').value = p ? p.cost : '';
     $('pmPrice').value = p ? p.price : '';
-    $('pmCat').value = p ? p.cat : 'සහල්/ධාන්‍ය';
+    populateCatDropdown(p ? p.cat : (activeInvCat !== 'ALL' ? activeInvCat : state.categories[0]));
     $('pmUnit').value = p ? p.unit : 'pcs';
     $('pmStock').value = p ? p.stock : 20;
     $('pmBarcode').value = p ? (p.barcode || '') : prefillBarcode;
     $('pmSaveBtn').textContent = autoAddCart ? '✅ Save කරලා බිලටත් දාන්න' : '💾 Save කරන්න';
     updatePmProfit();
     openModal('prodModal');
+    if (startScanNow) {
+      setTimeout(() => toggleScanner('prodModal'), 120);
+    }
+  };
+
+  window.openProductModalWithScan = function() {
+    openProductModal(null, '', false, true);
+  };
+
+  window.closeProdModal = function() {
+    if (scannerRunning && scanTarget === 'prodModal') stopScanner();
+    closeModal('prodModal');
   };
 
   window.updatePmProfit = function() {
@@ -2744,7 +3305,7 @@ button:active { transform: scale(0.97); }
     const name = $('pmName').value.trim();
     const cost = parseFloat($('pmCost').value) || 0;
     const price = parseFloat($('pmPrice').value);
-    const cat = $('pmCat').value;
+    const cat = $('pmCat').value || state.categories[0] || 'වෙනත්';
     const unit = $('pmUnit').value;
     const stock = parseFloat($('pmStock').value) || 0;
     const barcode = $('pmBarcode').value.trim();
@@ -2761,11 +3322,11 @@ button:active { transform: scale(0.97); }
     }
     saveStore();
     const shouldAdd = $('pmAutoAddCart').value === '1';
-    closeModal('prodModal');
+    closeProdModal();
     renderInventory();
     renderPosProducts();
     if (shouldAdd) addToCart(saved, 1);
-    else showToast('✅ Save වුණා!');
+    else showToast('✅ බඩුව Save වුණා!');
   };
 
   window.openBulkModal = function() {
@@ -2775,6 +3336,7 @@ button:active { transform: scale(0.97); }
 
   window.processBulkAdd = function() {
     const lines = $('bulkText').value.split('\n').map(l => l.trim()).filter(Boolean);
+    const fallbackCat = state.categories.includes('වෙනත්') ? 'වෙනත්' : (state.categories[0] || 'වෙනත්');
     let added = 0;
     lines.forEach(line => {
       const parts = line.split(/\s*[-–=,]\s*/);
@@ -2783,14 +3345,14 @@ button:active { transform: scale(0.97); }
         const cost = parseFloat(parts[1]) || 0;
         const price = parseFloat(parts[2]) || 0;
         if (name && price > 0) {
-          state.products.unshift({ id: uid('p'), name, cat:'වෙනත්', unit: name.toLowerCase().includes('kg')?'kg':'pcs', cost, price, stock:20, barcode:'' });
+          state.products.unshift({ id: uid('p'), name, cat: fallbackCat, unit: name.toLowerCase().includes('kg')?'kg':'pcs', cost, price, stock:20, barcode:'' });
           added++;
         }
       } else if (parts.length === 2) {
         const name = parts[0].trim();
         const price = parseFloat(parts[1]) || 0;
         if (name && price > 0) {
-          state.products.unshift({ id: uid('p'), name, cat:'වෙනත්', unit: name.toLowerCase().includes('kg')?'kg':'pcs', cost: Math.round(price*0.85), price, stock:20, barcode:'' });
+          state.products.unshift({ id: uid('p'), name, cat: fallbackCat, unit: name.toLowerCase().includes('kg')?'kg':'pcs', cost: Math.round(price*0.85), price, stock:20, barcode:'' });
           added++;
         }
       }
@@ -2804,8 +3366,14 @@ button:active { transform: scale(0.97); }
   };
 
   // ========================================================
-  // CREDIT BOOK (With Advance, Individual Tx Delete, Customer Edit/Delete)
+  // CREDIT BOOK (Collapsible Accordion — Tap Name to View Past Transactions!)
   // ========================================================
+  window.toggleCustomerExpand = function(id) {
+    if (expandedCustIds.has(id)) expandedCustIds.delete(id);
+    else expandedCustIds.add(id);
+    renderCreditBook();
+  };
+
   window.renderCreditBook = function() {
     const totalDue = state.customers.reduce((s, c) => s + Math.max(0, c.balance), 0);
     $('totalCreditVal').textContent = fmt(totalDue);
@@ -2818,39 +3386,52 @@ button:active { transform: scale(0.97); }
     $('creditList').innerHTML = list.map(c => {
       let balClass = 'clear', balLbl = 'ණය ශේෂය', balVal = fmt(0);
       if (c.balance > 0.009) { balClass = 'due'; balLbl = 'ණය ශේෂය'; balVal = fmt(c.balance); }
-      else if (c.balance < -0.009) { balClass = 'adv'; balLbl = 'අත්තිකාරම් (Advance)'; balVal = fmt(Math.abs(c.balance)); }
-      return `<div class="cust-card">
-        <div class="cust-head">
-          <div>
-            <div style="font-size:16px;font-weight:800;">${esc(c.name)}</div>
-            <div style="font-size:12.5px;color:var(--muted);">📞 ${esc(c.phone || 'අංකය නැත')}</div>
+      else if (c.balance < -0.009) { balClass = 'adv'; balLbl = 'අත්තිකාරම්'; balVal = fmt(Math.abs(c.balance)); }
+      const isOpen = expandedCustIds.has(c.id);
+      const txCount = (c.txs || []).length;
+
+      return `<div class="cust-card ${isOpen?'expanded':''}">
+        <div class="cust-head" onclick="toggleCustomerExpand('${c.id}')">
+          <div style="min-width:0;flex:1;">
+            <div class="cust-name-row">
+              <span class="cust-chevron">▸</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.name)}</span>
+            </div>
+            <div class="cust-sub-meta">
+              <span>📞 ${esc(c.phone || 'අංකය නැත')}</span>
+              <span class="tx-count-pill">📜 ගනුදෙනු ${txCount}</span>
+            </div>
           </div>
-          <div style="text-align:right;">
-            <div style="font-size:11px;color:var(--muted);">${balLbl}</div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-size:10.5px;color:var(--muted);">${balLbl}</div>
             <div class="cust-bal ${balClass}">${balVal}</div>
           </div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-          <button class="btn-primary btn-sm" style="flex:1;" onclick="openCreditTxModal('payment','${c.id}')">💰 ගෙවීමක්</button>
-          <button class="btn-warn btn-sm" style="flex:1;" onclick="openCreditTxModal('credit','${c.id}')">+ ණය</button>
-          <button class="btn-secondary btn-sm" onclick="sendCreditWhatsApp('${c.id}')">💬 WhatsApp</button>
-          <button class="btn-icon" style="width:32px;height:32px;" onclick="openCustomerModal(false,'${c.id}')">✏️</button>
-          <button class="btn-icon" style="width:32px;height:32px;color:var(--danger);" onclick="deleteCustomer('${c.id}')">🗑️</button>
-        </div>
-        ${c.txs && c.txs.length ? `<div class="tx-list">
-          ${c.txs.slice(0, 15).map(tx => `
-            <div class="tx-row">
-              <div style="min-width:0;flex:1;">
-                <span style="font-weight:700;">${tx.type==='payment' ? '💰 ගෙවීමක්' : '📒 ණය'}</span>
-                <span style="color:var(--muted);"> ${esc(tx.note||'')}</span>
-                <div style="font-size:10.5px;color:var(--muted);">${new Date(tx.date).toLocaleDateString('en-LK')}</div>
+
+        ${isOpen ? `
+        <div class="cust-details">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary btn-sm" style="flex:1;" onclick="openCreditTxModal('payment','${c.id}')">💰 ගෙවීමක්</button>
+            <button type="button" class="btn-warn btn-sm" style="flex:1;" onclick="openCreditTxModal('credit','${c.id}')">+ ණය</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="sendCreditWhatsApp('${c.id}')">💬 WhatsApp</button>
+            <button type="button" class="btn-icon" style="width:32px;height:32px;" onclick="openCustomerModal(false,'${c.id}')">✏️</button>
+            <button type="button" class="btn-icon" style="width:32px;height:32px;color:var(--danger);" onclick="deleteCustomer('${c.id}')">🗑️</button>
+          </div>
+          ${txCount > 0 ? `<div class="tx-list">
+            ${c.txs.map(tx => `
+              <div class="tx-row">
+                <div style="min-width:0;flex:1;">
+                  <span style="font-weight:700;">${tx.type==='payment' ? '💰 ගෙවීමක්' : '📒 ණය'}</span>
+                  <span style="color:var(--muted);"> ${esc(tx.note||'')}</span>
+                  <div style="font-size:10.5px;color:var(--muted);">${new Date(tx.date).toLocaleString('en-LK',{dateStyle:'short',timeStyle:'short'})}</div>
+                </div>
+                <b style="color:${tx.type==='payment'?'var(--primary)':'var(--danger)'};white-space:nowrap;">
+                  ${tx.type==='payment'?'-':'+'}${fmt(tx.amount)}
+                </b>
+                <button type="button" class="tx-del" onclick="deleteCreditTx('${c.id}','${tx.id}')" title="මකන්න">✕</button>
               </div>
-              <b style="color:${tx.type==='payment'?'var(--primary)':'var(--danger)'};white-space:nowrap;">
-                ${tx.type==='payment'?'-':'+'}${fmt(tx.amount)}
-              </b>
-              <button class="tx-del" onclick="deleteCreditTx('${c.id}','${tx.id}')" title="මකන්න">✕</button>
-            </div>
-          `).join('')}
+            `).join('')}
+          </div>` : `<div style="text-align:center;font-size:12.5px;color:var(--muted);padding:12px 0 2px;">කලින් ගනුදෙනු සටහන් නැත.</div>`}
         </div>` : ''}
       </div>`;
     }).join('');
@@ -2900,31 +3481,36 @@ button:active { transform: scale(0.97); }
   window.deleteCustomer = function(id) {
     const c = state.customers.find(x => x.id === id);
     if (!c) return;
-    if (!confirm(`"${c.name}" සහ ඔහුගේ ණය විස්තර මකා දමන්නද?`)) return;
-    state.customers = state.customers.filter(x => x.id !== id);
-    saveStore();
-    renderCreditBook();
-    showToast('🗑️ පාරිභෝගිකයා මකා දැම්මා');
+    askConfirm('🗑️ පාරිභෝගිකයා මකන්න', `"${c.name}" සහ ඔහුගේ ණය විස්තර සම්පූර්ණයෙන්ම මකා දමන්නද?`, () => {
+      state.customers = state.customers.filter(x => x.id !== id);
+      expandedCustIds.delete(id);
+      saveStore();
+      renderCreditBook();
+      showToast('🗑️ පාරිභෝගිකයා මකා දැම්මා');
+    }, true);
   };
 
   window.clearAllCustomers = function() {
     if (!state.customers.length) return showToast('ණය පොත දැනටමත් හිස්');
-    if (!confirm('සියලුම ණය පාරිභෝගිකයන් සම්පූර්ණයෙන්ම මකා දමන්නද?')) return;
-    state.customers = [];
-    saveStore();
-    renderCreditBook();
-    showToast('🗑️ ණය පොත හිස් කළා');
+    askConfirm('🗑️ ණය පොත හිස් කරන්න', 'සියලුම ණය පාරිභෝගිකයන් සම්පූර්ණයෙන්ම මකා දමන්නද?', () => {
+      state.customers = [];
+      expandedCustIds.clear();
+      saveStore();
+      renderCreditBook();
+      showToast('🗑️ ණය පොත හිස් කළා');
+    }, true);
   };
 
   window.deleteCreditTx = function(custId, txId) {
     const c = state.customers.find(x => x.id === custId);
     if (!c) return;
-    if (!confirm('මෙම සටහන මකා ශේෂය නැවත ගණනය කරන්නද?')) return;
-    c.txs = c.txs.filter(t => t.id !== txId);
-    c.balance = Math.round(c.txs.reduce((s, t) => s + (t.type === 'credit' ? t.amount : -t.amount), 0) * 100) / 100;
-    saveStore();
-    renderCreditBook();
-    showToast('🗑️ සටහන මකා ශේෂය නිවැරදි කළා');
+    askConfirm('🗑️ සටහන මකන්න', 'මෙම ගනුදෙනු සටහන මකා ණය ශේෂය නැවත ගණනය කරන්නද?', () => {
+      c.txs = c.txs.filter(t => t.id !== txId);
+      c.balance = Math.round(c.txs.reduce((s, t) => s + (t.type === 'credit' ? t.amount : -t.amount), 0) * 100) / 100;
+      saveStore();
+      renderCreditBook();
+      showToast('🗑️ සටහන මකා ශේෂය නිවැරදි කළා');
+    }, true);
   };
 
   window.openCreditTxModal = function(type, custId=null) {
@@ -2987,6 +3573,7 @@ button:active { transform: scale(0.97); }
     }
     saveStore();
     closeModal('creditTxModal');
+    expandedCustIds.add(c.id);
     renderCreditBook();
     showToast('✅ සටහන් කළා' + changeMsg);
   };
@@ -3042,7 +3629,6 @@ button:active { transform: scale(0.97); }
     $('kpiCredit').textContent = fmt(totalCredit);
     $('kpiLowStock').textContent = `අඩු තොග: ${lowCount}`;
 
-    // 7-Day Chart
     const days = [];
     for (let i = 6; i >= 0; i--) {
       const d = new Date(); d.setDate(d.getDate() - i);
@@ -3065,7 +3651,6 @@ button:active { transform: scale(0.97); }
       </div>
     `).join('');
 
-    // Sales History
     if (!list.length) {
       $('salesHistoryList').innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">මෙම කාලය තුළ බිල් නැත.</div>`;
     } else {
@@ -3076,7 +3661,7 @@ button:active { transform: scale(0.97); }
             <div style="font-size:11.5px;color:var(--muted);">අයිතම ${b.items.length} • ${b.payMethod.toUpperCase()} • ලාභය: <span style="color:var(--primary);">${fmt(b.profit||0)}</span></div>
           </div>
           <b style="color:var(--info);white-space:nowrap;">${fmt(b.net)}</b>
-          <button class="btn-icon" style="width:30px;height:30px;color:var(--danger);" onclick="deleteSale('${b.id}')">🗑️</button>
+          <button type="button" class="btn-icon" style="width:30px;height:30px;color:var(--danger);" onclick="deleteSale('${b.id}')">🗑️</button>
         </div>
       `).join('');
     }
@@ -3088,27 +3673,31 @@ button:active { transform: scale(0.97); }
   };
 
   window.deleteSale = function(id) {
-    if (!confirm('මෙම බිල ඉතිහාසයෙන් මකා දමන්නද?')) return;
-    state.sales = state.sales.filter(x => x.id !== id);
-    saveStore();
-    renderReports();
-    showToast('🗑️ බිල මකා දැම්මා');
+    askConfirm('🗑️ බිල මකන්න', 'මෙම බිල ඉතිහාසයෙන් මකා දමන්නද?', () => {
+      state.sales = state.sales.filter(x => x.id !== id);
+      saveStore();
+      renderReports();
+      showToast('🗑️ බිල මකා දැම්මා');
+    }, true);
   };
 
   window.clearSalesHistory = function() {
-    if (!confirm('සියලුම බිල් ඉතිහාසය මකා දමන්නද?')) return;
-    state.sales = [];
-    saveStore();
-    renderReports();
-    showToast('🗑️ බිල් ඉතිහාසය මකා දැම්මා');
+    if (!state.sales.length) return showToast('බිල් ඉතිහාසය දැනටමත් හිස්');
+    askConfirm('🗑️ බිල් ඉතිහාසය මකන්න', 'සියලුම බිල් ඉතිහාසය සම්පූර්ණයෙන්ම මකා දමන්නද?', () => {
+      state.sales = [];
+      saveStore();
+      renderReports();
+      showToast('🗑️ බිල් ඉතිහාසය මකා දැම්මා');
+    }, true);
   };
 
   window.resetDemoProducts = function() {
-    if (!confirm('Sample සිල්ලර බඩු 12 නැවත එකතු කරන්නද?')) return;
-    state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    saveStore();
-    renderAll();
-    showToast('✅ Sample බඩු නැවත දැම්මා');
+    askConfirm('🔄 Sample බඩු දාන්න', 'Sample සිල්ලර බඩු 12 නැවත ලැයිස්තුවට එකතු කරන්නද?', () => {
+      state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveStore();
+      renderAll();
+      showToast('✅ Sample බඩු නැවත දැම්මා');
+    }, false);
   };
 
   window.exportSalesCSV = function() {
@@ -3136,6 +3725,10 @@ button:active { transform: scale(0.97); }
     showToast('💾 කඩේ විස්තර Save වුණා!');
   };
 
+  window.triggerRestoreInput = function() {
+    $('restoreInput').click();
+  };
+
   window.exportBackupJSON = function() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -3155,6 +3748,7 @@ button:active { transform: scale(0.97); }
         const parsed = JSON.parse(reader.result);
         if (!parsed.products || !parsed.settings) throw new Error('Invalid');
         state = parsed;
+        ensureStateSchema();
         saveStore();
         applyTheme(); applyLang(); applyHeader(); renderAll();
         showToast('✅ Backup Restore වුණා!');
@@ -3171,6 +3765,8 @@ button:active { transform: scale(0.97); }
 
   function renderAll() {
     renderCats();
+    renderInvCats();
+    populateCatDropdown();
     renderPosProducts();
     renderInventory();
     renderCreditBook();
